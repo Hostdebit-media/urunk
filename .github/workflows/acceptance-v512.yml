@@ -44,6 +44,23 @@ jobs:
         run: npm run lint
       - name: Build candidate website
         run: npm run build
+      - name: Reconstruct complete production Worker offline
+        run: |
+          mkdir -p .reconcile
+          node ops/integrate-v513.mjs ops/recovered-core-v513.js .reconcile/worker.mjs
+          node --check .reconcile/worker.mjs
+      - name: Reconcile candidate asset inventory
+        run: node ops/release-readiness-v513.mjs
+      - name: Package Worker using Wrangler dry run
+        run: ./node_modules/.bin/wrangler deploy --dry-run --config wrangler.acceptance.jsonc --outdir .reconcile/dry-run
+      - name: Publish non-deploying acceptance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: urunk-v513-readiness
+          path: |
+            .reconcile/readiness.json
+            .reconcile/assets-inventory.json
+          if-no-files-found: error
       - name: Record build scope
         run: |
           echo 'Candidate website only. No deployment, production credentials, or verified asset equivalence.'
