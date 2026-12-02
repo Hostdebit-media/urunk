@@ -42,7 +42,9 @@ export type ContactFormSource =
   | 'contact_page_fr'
   | 'contact_page_en'
   | 'home_audit_fr'
-  | 'home_audit_en';
+  | 'home_audit_en'
+  | 'service_page_fr'
+  | 'service_page_en';
 
 interface RateLimitBucket {
   timestamps: number[];
