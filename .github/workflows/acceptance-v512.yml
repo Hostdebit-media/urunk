@@ -1,0 +1,51 @@
+name: URUNK V5.1.2 non-deploying acceptance
+on:
+  push:
+    branches: [reconcile/v5.1.1]
+permissions:
+  contents: read
+concurrency:
+  group: urunk-v512-acceptance
+  cancel-in-progress: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline database acceptance
+        run: python3 ops/acceptance-v511.py
+      - name: Check replay runner syntax
+        run: python3 -m py_compile ops/replay-v512.py
+      - name: Refuse invalid production source
+        run: |
+          printf 'not a worker' > /tmp/invalid-urunk.js
+          if python3 ops/replay-v512.py verify /tmp/invalid-urunk.js; then
+            echo 'Invalid input unexpectedly accepted'
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Generate candidate dependency lock (not a production lock)
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Preserve candidate lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-npm-lock
+          path: package-lock.json
+      - name: Install candidate locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run lint
+      - name: Build candidate website
+        run: npm run build
+      - name: Record build scope
+        run: |
+          echo 'Candidate website only. No deployment, production credentials, or verified asset equivalence.'
+          test -f dist/index.html
