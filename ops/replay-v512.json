@@ -1,0 +1,23 @@
+{
+  "production_sha256": "73a6fbca4178381d740b0dc49801b6d9c416a3aa8f38ac2da98b44af41b9bf83",
+  "derived_base_sha256": "b770368615d6f878e91aabf03c42085614f9456f67249515f43f61447893f4bf",
+  "base_provenance": "reverse-derived from production; not independently recovered",
+  "steps": [
+    {
+      "manifest": "ops/qualification-integration-v504.json",
+      "tail": "\n\n"
+    },
+    {
+      "manifest": "ops/followup-integration-v505.json",
+      "tail": "\n\n"
+    },
+    {
+      "manifest": "ops/contracts-integration-v506.json",
+      "tail": "\n\n"
+    },
+    {
+      "manifest": "ops/intelligence-integration-v507.json",
+      "tail": "\n"
+    }
+  ]
+}
