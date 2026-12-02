@@ -1,3 +1,4 @@
+import { normalizeLeadAttribution } from '../utils/attribution';
 /**
  * Server-side Lead Capture & Transactional Email Handler (/api/contact)
  * Compatible with Cloudflare Workers (edge runtime) and Vite Node dev server.
@@ -497,6 +498,7 @@ export async function handleContactRequest(
   }
 
   const data = rawPayload as Record<string, unknown>;
+  const attribution = normalizeLeadAttribution(data.attribution);
   const lang = data.lang === 'en' ? 'en' : 'fr';
   const rawSource = typeof data.source === 'string' ? data.source : '';
   const source: ContactFormSource = VALID_SOURCES.has(rawSource as ContactFormSource)
@@ -757,6 +759,9 @@ export async function handleContactRequest(
     validPhone ? `Phone / WhatsApp: ${validPhone}` : null,
     `Requested Service / Activity: ${service}`,
     pageUrl ? `Page Path: ${pageUrl}` : null,
+    attribution?.landing_page ? `Landing Page: ${attribution.landing_page}` : null,
+    attribution?.referrer_host ? `Referrer Host: ${attribution.referrer_host}` : null,
+    ...(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','msclkid'] as const).flatMap((key) => attribution?.[key] ? [`${key}: ${attribution[key]}`] : []),
     `Privacy Consent: Confirmed`,
     message ? `\nMessage:\n${message}` : null,
   ].filter((line): line is string => Boolean(line));
@@ -771,6 +776,14 @@ export async function handleContactRequest(
   if (validPhone) htmlRows.push(['Phone / WhatsApp', escapeHtml(validPhone)]);
   htmlRows.push(['Service / Activity', escapeHtml(service)]);
   if (pageUrl) htmlRows.push(['Page Path', escapeHtml(pageUrl)]);
+  if (attribution?.landing_page) htmlRows.push(['Landing Page', escapeHtml(attribution.landing_page)]);
+  if (attribution?.referrer_host) htmlRows.push(['Referrer Host', escapeHtml(attribution.referrer_host)]);
+  if (attribution) {
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','msclkid'] as const) {
+      const value = attribution[key];
+      if (value) htmlRows.push([key, escapeHtml(value)]);
+    }
+  }
 
   const htmlBody = [
     '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;color:#0F2D25;line-height:1.5;">',
