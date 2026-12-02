@@ -32,6 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
+      - name: Verify full archived overlay reconstruction
+        run: node ops/integrate-v513.mjs
       - name: Synthetic signed-session and qualification workflow
         run: node ops/auth-acceptance-v512.mjs
       - name: Install committed locked dependencies
