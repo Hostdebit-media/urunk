@@ -1,0 +1,77 @@
+{
+  "status": "NO_GO",
+  "purpose": "Non-deployable desired-state inventory; resolve resource IDs securely and verify independent source/assets before rendering an actual Wrangler config.",
+  "worker": "urunk",
+  "compatibility_date": "2026-08-12",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": {
+    "observed": true,
+    "target": false,
+    "change_requires_live_route_acceptance": true
+  },
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "CRM_DB",
+      "database_name": "urunk-production-crm",
+      "database_id": "RESOLVE_FROM_AUTHORIZED_CLOUDFLARE_ACCOUNT"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "2001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "required_secret_names": [
+    "RESEND_API_KEY"
+  ],
+  "required_variable_names": [
+    "URUNK_GROWTH_ACCESS_AUD",
+    "URUNK_GROWTH_ACCESS_EMAIL",
+    "URUNK_GROWTH_SNAPSHOT"
+  ],
+  "keep_vars": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false
+    }
+  },
+  "custom_domains": [
+    "urunk.com",
+    "www.urunk.com"
+  ],
+  "release_gate": [
+    "Independent build baseline recovered",
+    "Dependency lock committed and reviewed",
+    "Compiled assets match accepted source",
+    "Authenticated workflows verified",
+    "Controlled email delivery verified",
+    "Rollback and recovery verified"
+  ]
+}
