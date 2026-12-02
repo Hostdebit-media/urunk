@@ -104,6 +104,34 @@ const CANONICAL_REDIRECTS: Record<string, string> = {
   "/en/html-sitemap": "/en/sitemap"
 };
 
+const MIGRATED_SERVICE_REDIRECTS: Record<string, string> = Object.fromEntries(
+  [
+    ['agence-web-maroc', 'web-design-morocco'],
+    ['agence-web-casablanca', 'web-design-casablanca'],
+    ['agence-seo-maroc', 'seo-agency-morocco'],
+    ['agence-seo-casablanca', 'seo-agency-casablanca'],
+    ['seo-hotel', 'hotel-seo'],
+    ['marketing-digital-hotelier', 'hotel-digital-marketing'],
+    ['site-web-hotel', 'hotel-website-design'],
+    ['reservation-directe', 'direct-booking'],
+    ['google-ads-maroc', 'google-ads-morocco'],
+    ['referencement-local-casablanca', 'local-seo-casablanca'],
+    ['seo-riad-marrakech', 'riad-seo-marrakech'],
+    ['site-web-riad-marrakech', 'riad-website-design-marrakech'],
+  ].flatMap(([fr, en]) => [
+    [`/${fr}`, `/services/${fr}`],
+    [`/en/${en}`, `/en/services/${en}`],
+  ])
+);
+const RETIRED_EXPERTISE_REDIRECTS: Record<string, string> = {
+  '/expertise/creation-site-web/casablanca': '/services/agence-web-casablanca',
+  '/en/expertise/web-design/casablanca': '/en/services/web-design-casablanca',
+  '/expertise/referencement-local/casablanca': '/services/referencement-local-casablanca',
+  '/en/expertise/local-seo/casablanca': '/en/services/local-seo-casablanca',
+  '/expertise/seo-hotel/hotels-resorts': '/services/seo-hotel',
+  '/en/expertise/hotel-seo/hotels-resorts': '/en/services/hotel-seo',
+};
+
 export function isWorkerStaticAssetPath(normalizedPathname: string): boolean {
   return (
     normalizedPathname.startsWith("/assets/") ||
@@ -175,6 +203,13 @@ export function resolveCanonicalRedirect(pathname: string): string | null {
     shouldRedirect = true;
   } else if (candidateLowerFinal.startsWith("/work/")) {
     candidate = `/en${candidate}`;
+    shouldRedirect = true;
+  }
+
+  const migratedTarget = MIGRATED_SERVICE_REDIRECTS[candidate.toLowerCase()];
+  const retiredTarget = RETIRED_EXPERTISE_REDIRECTS[candidate.toLowerCase()];
+  if (migratedTarget || retiredTarget) {
+    candidate = migratedTarget || retiredTarget;
     shouldRedirect = true;
   }
 
