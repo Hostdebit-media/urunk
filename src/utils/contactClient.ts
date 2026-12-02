@@ -1,3 +1,4 @@
+import { captureLeadAttribution, type AttributionPayload } from './attribution';
 import type { ContactFormSource } from '../server/contactApi';
 
 export interface ContactLeadSubmission {
@@ -13,6 +14,7 @@ export interface ContactLeadSubmission {
   privacyAccepted: boolean;
   _gotcha?: string;
   pageUrl?: string;
+  attribution?: AttributionPayload | null;
 }
 
 export interface ContactSubmitResult {
@@ -153,6 +155,12 @@ export async function submitContactLead(
       },
       body: JSON.stringify({
         ...payload,
+        attribution: payload.attribution ?? (typeof window !== 'undefined' ? captureLeadAttribution({
+          pathname: window.location.pathname,
+          search: window.location.search,
+          referrer: document.referrer,
+          analyticsConsent: (() => { try { return localStorage.getItem('cookie_consent') === 'granted'; } catch { return false; } })(),
+        }) : null),
         pageUrl:
           payload.pageUrl ||
           (typeof window !== 'undefined' ? window.location.pathname : ''),
