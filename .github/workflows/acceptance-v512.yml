@@ -61,6 +61,12 @@ jobs:
             .reconcile/readiness.json
             .reconcile/assets-inventory.json
           if-no-files-found: error
+      - name: Test native attribution module
+        run: npm test
+      - name: TypeScript validation
+        run: npm run lint
+      - name: Build native frontend and prerendered routes
+        run: npm run build
       - name: Record build scope
         run: |
           echo 'Candidate website only. No deployment, production credentials, or verified asset equivalence.'
