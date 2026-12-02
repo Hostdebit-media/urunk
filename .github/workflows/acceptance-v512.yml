@@ -1,4 +1,4 @@
-name: URUNK V5.1.2 non-deploying acceptance
+name: URUNK V5.1.2 locked non-deploying acceptance
 on:
   push:
     branches: [reconcile/v5.1.1]
@@ -32,15 +32,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - name: Generate candidate dependency lock (not a production lock)
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Preserve candidate lock
-        uses: actions/upload-artifact@v4
-        with:
-          name: candidate-npm-lock
-          path: package-lock.json
-      - name: Install candidate locked dependencies
+      - name: Synthetic signed-session and qualification workflow
+        run: node ops/auth-acceptance-v512.mjs
+      - name: Install committed locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Confirm lock unchanged
+        run: git diff --exit-code -- package-lock.json
       - name: Typecheck
         run: npm run lint
       - name: Build candidate website
