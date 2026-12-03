@@ -119,6 +119,13 @@ function getLocalizedErrorMessage(
           : 'Your submission could not be validated by our spam filter. Please contact us directly via WhatsApp or email.',
         showDirectFallback: true,
       };
+    case 'CRM_STORAGE_FAILED':
+      return {
+        userMessage: isFR
+          ? 'Votre demande n’a pas pu être enregistrée. Veuillez réessayer ou nous contacter directement.'
+          : 'Your inquiry could not be saved. Please try again or contact us directly.',
+        showDirectFallback: true,
+      };
     case 'EMAIL_PROVIDER_UNCONFIGURED':
     case 'EMAIL_DELIVERY_FAILED':
     default:
@@ -179,7 +186,7 @@ export async function submitContactLead(
       return {
         ok: true,
         status: response.status,
-        code: 'DELIVERED',
+        code: 'LEAD_SAVED',
         userMessage: '',
         showDirectFallback: false,
       };
