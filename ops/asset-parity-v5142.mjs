@@ -143,7 +143,8 @@ const report={
   unmatched_source_patch_pairs:unmatchedSourcePatches,
   retired_import_references:retiredImportReferences,
   legacy_overlay_runtime_references:legacyOverlayRuntimeReferences,
-  exact_legacy_asset_hash_matches:exactLegacyAssetMatches,\n  old_hashed_asset_references_in_build:oldAssetReferencesInBuild,
+  exact_legacy_asset_hash_matches:exactLegacyAssetMatches,
+  old_hashed_asset_references_in_build:oldAssetReferencesInBuild,
   logical_chunk_inventory:logicalChunkInventory,
   legacy_asset_mapping:legacyAssetResults
 };
