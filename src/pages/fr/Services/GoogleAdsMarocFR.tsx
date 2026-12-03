@@ -66,10 +66,10 @@ export default function GoogleAdsMarocFR() {
     },
     {
       num: '04',
-      title: 'Google Hotel Ads & Réservation Directe Sans Commission OTA',
+      title: 'Google Hotel Ads & Visibilité du Canal Direct',
       subtitle: 'Reprenez vos nuitées face à Booking.com et Expedia sur votre propre nom et destination',
       description:
-        "Les plateformes OTA enchérissent agressivement sur le nom même de votre hôtel ou riad au Maroc, prélevant ensuite [À CONFIRMER] de commission. En raccordant votre moteur PMS (Cloudbeds, Mews, SiteMinder, Amenitiz) à Google Hotel Ads et à des campagnes Search dédiées aux marchés émetteurs (France, Royaume-Uni, Espagne, États-Unis, Suisse), nous affichons votre tarif direct officiel en tête de Google.",
+        "Nous évaluons l’éligibilité de votre établissement, de son moteur de réservation et de son partenaire de connectivité à Google Hotel Ads. Si les prérequis sont réunis, nous préparons les flux et campagnes adaptés. L’affichage, le classement et le coût dépendent des règles Google, des enchères, des disponibilités et des données transmises.",
       deliverables: [
         'Protection de marque hôtelière et liens officiels Google Hotel Center',
         'Ciblage géolocalisé des voyageurs internationaux à haut panier moyen',
@@ -91,7 +91,7 @@ export default function GoogleAdsMarocFR() {
     {
       num: '06',
       title: 'Remarketing Display & YouTube Ads de Conversion',
-      subtitle: 'Convertissez les 95 % de visiteurs qui comparent avant de prendre leur décision',
+      subtitle: 'Réengagez les visiteurs qui comparent avant de prendre leur décision',
       description:
         "Un acheteur B2B à Casablanca ou un voyageur réservant un séjour à Marrakech compare en moyenne 4 à 6 offres avant de s'engager. Nos séquences de reciblage sur YouTube et le Réseau Display rappellent vos preuves sociales et votre proposition de valeur aux visiteurs chauds pour diviser votre CPA global.",
       deliverables: [
@@ -152,7 +152,7 @@ export default function GoogleAdsMarocFR() {
     {
       num: '04',
       title: 'Pilotage Hebdomadaire, Tests A/B & Scaling du ROI',
-      desc: "Chaque semaine, nos stratèges SEA purgent les requêtes non pertinentes, testent de nouvelles variantes d'annonces, réallouent le budget vers les régions et heures les plus rentables, et vous remettent un rapport exécutif limpide centré sur vos revenus générés — pas sur des impressions superficielles.",
+      desc: "Chaque semaine, nous examinons les requêtes, les annonces et la répartition du budget. Le reporting distingue les conversions mesurées des estimations et précise les limites d’attribution lorsque les données de réservation ne sont pas accessibles.",
     },
   ];
 
@@ -442,7 +442,7 @@ export default function GoogleAdsMarocFR() {
             Benchmarks Google Ads au Maroc : CPC moyens, budgets et secteurs accompagnés
           </h2>
           <p className="text-primary/80 leading-relaxed max-w-[65ch]">
-            Quel budget prévoir pour dominer la première page de Google à Casablanca, Marrakech, Rabat ou à l'échelle nationale ? Voici les fourchettes de coûts par clic (CPC) et d'investissements médias observées sur nos comptes clients au Maroc.
+            Quel budget prévoir pour tester Google Ads à Casablanca, Marrakech, Rabat ou à l'échelle nationale ? Les fourchettes ci-dessous sont des repères indicatifs de planification, à valider selon les mots-clés, la concurrence et la zone ciblée.
           </p>
         </div>
 
@@ -453,7 +453,7 @@ export default function GoogleAdsMarocFR() {
                 <tr className="bg-primary text-bg-light">
                   <th className="py-4 px-5 font-medium">Secteur d’Activité</th>
                   <th className="py-4 px-5 font-medium">Zones Clés</th>
-                  <th className="py-4 px-5 font-medium">CPC Moyen Observé</th>
+                  <th className="py-4 px-5 font-medium">CPC Indicatif</th>
                   <th className="py-4 px-5 font-medium">Budget Média Conseillé</th>
                   <th className="py-4 px-5 font-medium">Objectif Principal</th>
                 </tr>
@@ -540,9 +540,9 @@ export default function GoogleAdsMarocFR() {
 
               <ul className="space-y-3 text-sm text-bg-light/90 py-5 border-y border-white/15">
                 <li>Audit initial, étude de mots-clés et structuration complète inclus (0 MAD de frais de dossier)</li>
-                <li>Installation du tracking GTM + GA4 (WhatsApp, appels, formulaires, CMI, moteur PMS)</li>
+                <li>Configuration du suivi GTM + GA4 pour les formulaires, appels, WhatsApp, CMI et moteur PMS lorsque les intégrations et le consentement le permettent</li>
                 <li>Optimisation hebdomadaire des enchères, annonces RSA et exclusions négatives</li>
-                <li>Rapport mensuel transparent centré sur CPA, ROAS et revenus générés</li>
+                <li>Rapport mensuel centré sur les coûts, les conversions mesurées et les limites d’attribution lorsque les données sont disponibles</li>
               </ul>
 
               <Button href="/contact" variant="primary" className="w-full">

@@ -44,7 +44,7 @@ export default function HomeFR() {
     <div className="w-full">
       <SEO
         title="Agence Web & SEO Maroc pour Hôtels et Riads | Urunk"
-        description="Agence web et SEO au Maroc pour hôtels, riads et PME : sites rapides, Google Ads et référencement local à Casablanca et Marrakech. Audit gratuit."
+        description="Conception de sites web, référencement technique et acquisition payante pour hôtels, riads et entreprises au Maroc. Consultez nos services, livrables et tarifs."
         schema={homeFrServiceSchemas}
       />
 

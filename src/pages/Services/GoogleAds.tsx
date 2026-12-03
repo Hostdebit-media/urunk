@@ -14,15 +14,15 @@ export default function GoogleAds() {
   const faqs = [
     {
       q: "What is a realistic starting budget for Google Ads in Morocco?",
-      a: "For a single riad or small hotel in Morocco running Search & Brand Protection, we recommend a minimum Google media spend of 3,500 to 6,000 MAD per month (paid directly to Google) plus our 4,000 MAD/month flat management fee. For combined Google Ads + Meta Ads hotel budgets, see our Hotel Digital Marketing guide.",
+      a: "For one riad or small hotel, a planning range may be 3,500 to 6,000 MAD per month paid directly to Google, plus the 4,000 MAD/month management fee. This is not a forecast: the right budget depends on search volume, location, competition and campaign scope. For combined Google Ads + Meta Ads planning, see our Hotel Digital Marketing guide.",
     },
     {
       q: "How do you track direct booking ROI?",
-      a: "We configure Google Tag Manager and GA4 cross-domain tracking on your PMS booking engine, phone click events, and WhatsApp inquiries so you see exact cost-per-booking and direct room revenue—not vanity impressions.",
+      a: "Where the booking platform and consent settings support it, we configure GA4/GTM events for forms, calls, WhatsApp and booking-engine actions. Revenue and cost-per-booking reporting depends on the available integrations and data; we do not infer bookings from clicks.",
     },
     {
       q: "Am I locked into a long-term contract?",
-      a: "No. Our ad management operates month-to-month with 100% client ownership of the Google Ads account and a simple 15-day cancellation notice.",
+      a: "The proposal defines the service period, account access, ownership, payment schedule and cancellation terms. The client retains access to its advertising account.",
     },
   ];
 
@@ -31,7 +31,7 @@ export default function GoogleAds() {
     "@type": "Service",
     "name": "Google Ads Management for Hotels & Businesses in Morocco",
     "serviceType": "Google Ads Management",
-    "description": "Data-driven Google Search, Brand Defense, and Hotel Ads management in Morocco starting at 4,000 MAD/mo flat fee (0% ad-spend commission).",
+    "description": "Google Search and brand-protection campaign management in Morocco from 4,000 MAD/month, excluding media spend. Hotel Ads eligibility depends on the property and booking technology.",
     "provider": buildServiceProviderSchema(),
     "areaServed": [
       { "@type": "Country", "name": "Morocco" },
@@ -59,7 +59,7 @@ export default function GoogleAds() {
     <div className="w-full">
       <SEO
         title="Google Ads Management for Hotels & Riads | Urunk"
-        description="Capture high-intent searches with Google Ads management in Morocco from 4,000 MAD/mo flat fee (0% commission on ad spend). GA4 & PMS revenue tracking."
+        description="Google Ads management in Morocco from 4,000 MAD/month, excluding media spend. Conversion measurement is configured where platform access and consent permit."
         schema={[serviceSchema, faqSchema]}
       />
 
@@ -179,7 +179,7 @@ export default function GoogleAds() {
                 <div>
                   <h3 className="font-serif text-primary mb-2">Audit &amp; Tracking Setup</h3>
                   <p className="text-primary/80 leading-relaxed m-0 max-w-[60ch]">
-                    We review past data and ensure strict conversion tracking is correctly firing on your site.
+                    We review past data and test the tracking events supported by your website and booking platform.
                   </p>
                 </div>
               </div>

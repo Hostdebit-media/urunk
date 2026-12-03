@@ -44,7 +44,7 @@ export default function Home() {
     <div className="w-full">
       <SEO
         title="Morocco Web & SEO Agency for Hotels & Riads | Urunk EN"
-        description="Web design and SEO agency in Morocco for hotels, riads, and SMEs: fast booking websites, Google Ads, and local SEO in Casablanca and Marrakech. Free audit."
+        description="Website design, technical SEO and paid acquisition support for hotels, riads and businesses in Morocco. Explore our services, deliverables and contact options."
         schema={homeServiceSchemas}
       />
 
