@@ -278,10 +278,10 @@ export default function Pricing() {
                 Direct Bookings vs. Third-Party Channels (OTAs)
               </h3>
               <p className="mb-4">
-                Operating a premium hospitality business in Morocco (Casablanca, Marrakech, Rabat, Agadir) without an optimized direct reservation platform is highly inefficient. Online Travel Agencies (OTAs) charge anywhere from [À CONFIRMER] on every booking you receive. If your hotel or luxury riad generates €20,000 in gross revenue monthly, you could be losing up to €5,000 in commission fees every single month.
+                Illustrative example: MAD 200,000 in monthly OTA revenue at an assumed 15% commission represents MAD 30,000 in gross commission fees. Use your signed OTA rate, actual invoices and the share of revenue booked through each platform to calculate your own distribution cost.
               </p>
               <p>
-                Our high-performance websites starting at 12,000 MAD (€1,100) are engineered to capture this traffic directly. By integrating seamless booking engines (PMS) and streamlining direct payment routes, our clients see an average increase of +40% in direct bookings, recapturing thousands in lost commission fees month after month.
+                A website and booking-engine connection may support direct inquiries and reservations, but results depend on the property, booking system, demand and guest journey. We measure confirmed bookings and net contribution when the required data is available; no increase is guaranteed.
               </p>
             </div>
             <div className="max-w-[68ch]">
@@ -289,10 +289,10 @@ export default function Pricing() {
                 Performance Metrics &amp; Investment Timeline
               </h3>
               <p className="mb-4">
-                All of our digital solutions are designed with clear commercial milestones. Our typical design and build timeline spans 4 to 6 weeks, taking your project from strategic planning to a fully-optimized live launch. When combined with our monthly search and ad campaign management (starting at 4,000 MAD/month), properties achieve a -35% reduction in their overall cost per booking inquiry.
+                Project timing depends on page count, content, integrations and approvals. A 4–6 week schedule may be possible for a defined scope; the proposal confirms milestones and dependencies. Campaign management starts at 4,000 MAD/month, excluding media spend; your proposal specifies deliverables and reporting.
               </p>
               <p>
-                To ensure complete peace of mind, we back all of our core development projects with a 90-day technical guarantee, combined with a flexible 15 days&apos; notice cancellation policy on monthly marketing agreements. This allows you to scale up or optimize your marketing spend as your booking numbers grow.
+                The proposal sets out technical warranty, maintenance, support and cancellation terms. Campaign performance and booking volume are not guaranteed.
               </p>
             </div>
           </div>

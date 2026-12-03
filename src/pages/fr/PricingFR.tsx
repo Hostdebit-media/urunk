@@ -278,10 +278,10 @@ export default function PricingFR() {
                 Réservations Directes vs Canaux Tiers (OTA)
               </h3>
               <p className="mb-4">
-                Gérer un établissement de prestige au Maroc (Casablanca, Marrakech, Rabat, Agadir) sans plateforme de réservation directe optimisée s&apos;avère extrêmement coûteux. Les agences de voyage en ligne (OTA) facturent [À CONFIRMER] de commission sur chaque séjour. Si votre hôtel ou riad de luxe génère 200 000 MAD de chiffre d&apos;affaires mensuel, vous pouvez perdre jusqu&apos;à 50 000 MAD en commissions chaque mois.
+                Exemple illustratif : 200 000 MAD de recettes mensuelles provenant des OTA, avec une commission supposée de 15 %, représentent 30 000 MAD de commissions brutes. Utilisez votre taux contractuel, vos factures et la part réellement réalisée par chaque plateforme pour calculer votre coût de distribution.
               </p>
               <p>
-                Nos sites web haute performance, débutant à 12,000 MAD (≈1 100 €), sont conçus pour capter ce trafic directement. En intégrant des moteurs de réservation (PMS) fluides et en simplifiant le parcours de paiement, nos clients constatent une hausse moyenne de +40 % de leurs réservations directes, récupérant des milliers de dirhams de marges chaque mois.
+                Un site web et un raccordement au moteur de réservation peuvent faciliter les demandes et les réservations directes. Les résultats dépendent de l’établissement, du système de réservation, de la demande et du parcours client. Nous mesurons les réservations confirmées et la contribution nette lorsque les données nécessaires sont disponibles ; aucune hausse n’est garantie.
               </p>
             </div>
             <div className="max-w-[68ch]">
@@ -289,10 +289,10 @@ export default function PricingFR() {
                 Indicateurs de Performance &amp; Calendrier de Déploiement
               </h3>
               <p className="mb-4">
-                Chacune de nos solutions s&apos;accompagne d&apos;engagements clairs. Notre calendrier de conception et de développement s&apos;étend sur 4 à 6 semaines, de la phase de planification stratégique jusqu&apos;au lancement technique final. Combinée avec notre gestion mensuelle des campagnes d&apos;acquisition (à partir de 4 000 MAD/mois), les établissements obtiennent une réduction moyenne de -35 % de leur coût par acquisition de prospect.
+                Le calendrier dépend du nombre de pages, des contenus, des intégrations et des validations. Un délai de 4 à 6 semaines peut être envisagé pour un périmètre défini ; le devis confirme les étapes et les dépendances. La gestion des campagnes démarre à 4 000 MAD/mois, hors budget média ; le devis précise les livrables et le reporting.
               </p>
               <p>
-                Pour garantir votre sérénité absolue, toutes nos créations incluent une garantie technique de 90 jours, associée à un préavis de résiliation de 15 jours sur nos prestations d&apos;accompagnement marketing mensuel. Cela vous permet d&apos;ajuster ou d&apos;augmenter votre budget publicitaire au rythme de votre croissance.
+                Le devis précise les conditions de garantie technique, de maintenance, d’assistance et de résiliation. Les performances des campagnes et le volume de réservations ne sont pas garantis.
               </p>
             </div>
           </div>
