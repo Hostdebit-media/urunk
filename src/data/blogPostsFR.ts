@@ -239,7 +239,7 @@ export const blogPostsFR: BlogPostItem[] = [
       <div class="bg-primary/5 border-l-4 border-accent p-6 rounded-r-2xl mb-8">
         <div class="text-lg font-bold text-accent mb-2">Synthèse Stratégique &amp; Chiffres Clés</div>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          Dans la plupart des riads que nous accompagnons à Marrakech, Fès ou Essaouira, le propriétaire connaît le pourcentage de commission Booking.com (15 % à 18 % minimum). Pourtant, très peu calculent ce qu'il représente en dirhams sur l'année : souvent plus de <strong>200 000 MAD</strong> perdus pour un établissement de 8 chambres. Ce guide commence donc par ce calcul, puis propose une méthode pragmatique pour choisir les leviers à activer en premier, sans baisser vos prix et sans rompre avec les OTA qui vous apportent de la visibilité.
+          Ce guide utilise un exemple chiffré hypothétique de riad de huit chambres pour expliquer le coût annuel des commissions OTA. Remplacez chaque hypothèse par vos propres recettes, taux contractuels et frais de distribution. Le but est de comparer les canaux, non de supposer que toute réservation directe est plus rentable. Consultez aussi notre <a href="/blog/cout-site-web-reservation-directe-maroc" class="underline">guide du coût d'un site de réservation directe</a>.
         </p>
       </div>
 
@@ -248,7 +248,7 @@ export const blogPostsFR: BlogPostItem[] = [
       </div>
 
       <h2 class="text-2xl font-bold mt-10 mb-4">1. Calculer le coût réel d'une nuitée OTA</h2>
-      <p class="mb-4">Le coût visible est la commission, généralement comprise entre 15 % et 18 % pour les contrats standards, parfois plus selon les options de visibilité choisies. Le coût réel est plus élevé, car il inclut aussi les frais que vous ne voyez pas directement sur le relevé mensuel.</p>
+      <p class="mb-4">Partez du taux de commission figurant dans votre contrat OTA et de vos factures réelles. Ajoutez les options de visibilité, remises et autres frais uniquement s'ils s'appliquent. Comparez ensuite avec les coûts supplémentaires de l'acquisition directe.</p>
 
       <div class="overflow-x-auto my-6 border border-primary/10 rounded-xl shadow-xs">
         <table class="min-w-full divide-y divide-primary/10 text-sm">
@@ -1585,7 +1585,7 @@ export const blogPostsFR: BlogPostItem[] = [
         <li><strong>Maintenance :</strong> mises à jour de sécurité, sauvegardes automatiques, corrections après une mise à jour du moteur de réservation. Un site sans maintenance se dégrade en quelques mois.</li>
       </ul>
 
-      <p class="mb-4">S'y ajoutent les frais de votre moteur de réservation et du PMS, souvent facturés mensuellement ou sous forme de commission sur les réservations. <strong>Ces frais ne sont pas des coûts de création, mais ils doivent figurer dans votre calcul de rentabilité</strong>, car une réservation directe qui coûte 3 % de commission de paiement reste bien moins chère qu'une commission OTA de 15 à 18 %, mais ce n'est pas un coût nul.</p>
+      <p class="mb-4">Ajoutez les frais réels du moteur de réservation, du PMS, du paiement, de la maintenance et du budget média. Une réservation directe n'est pas gratuite : comparez la marge nette par réservation avec les taux contractuels. Voir notre <a href="/services/reservation-directe" class="underline">périmètre d'intégration de réservation directe</a>.</p>
 
       <div class="my-6 p-5 bg-amber-50/80 border-l-4 border-amber-600 rounded-r-2xl">
         <div class="flex items-center gap-2 font-bold text-amber-900 text-sm mb-1">
@@ -2625,7 +2625,7 @@ export const blogPostsFR: BlogPostItem[] = [
         <li><strong>Impressions et clics sur requêtes de marque :</strong> indiquent si les voyageurs retrouvent directement votre établissement après l'avoir découvert ailleurs.</li>
         <li><strong>Impressions et clics sur requêtes locales de destination :</strong> mesurent l'efficacité de vos pages de quartier et de caractéristiques.</li>
         <li><strong>Actions concrètes sur la fiche Google :</strong> volume d'appels téléphoniques, demandes d'itinéraires et clics vers le site web enregistrés dans Google Business Profile.</li>
-        <li><strong>Part des réservations directes issues du trafic organique :</strong> l'indicateur économique suprême, à rapprocher de la commission OTA de 15 à 18 % évitée.</li>
+        <li><strong>Part des réservations directes attribuables au trafic organique :</strong> comparez les réservations confirmées et les coûts d'acquisition avec vos commissions OTA contractuelles. Voir notre <a href="/services/seo-hotel" class="underline">accompagnement SEO hôtelier</a> et les <a href="https://support.google.com/business/answer/7091?hl=fr" class="underline">recommandations Google sur le classement local</a>.</li>
       </ol>
 
       <h2 class="text-2xl font-bold mt-10 mb-4">6. Plan de déploiement sur 120 jours</h2>
@@ -3152,16 +3152,16 @@ export const blogPostsFR: BlogPostItem[] = [
       <div class="my-6 p-5 bg-primary/5 border-l-4 border-primary rounded-r-2xl">
         <p class="text-sm font-semibold text-primary mb-1">Cas terrain observé :</p>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          Riad de 8 suites dans la médina de Fès. Le site internet (sous WordPress avec un thème lourd et 24 extensions actives) affichait un score Google PageSpeed Mobile de 22/100, avec un temps de chargement LCP (Largest Contentful Paint) de 8,4 secondes. Le taux de rebond mobile était de 71 %, et le taux de conversion du moteur de réservation de seulement 0,4 %. Après une refonte technique complète (conversion des médias en WebP/AVIF, suppression des scripts tiers inutiles, passage sur une architecture légère et mise en cache serveur CDN) : score mobile monté à 96/100, LCP réduit à 1,3 seconde. Le taux de rebond est tombé à 31 % et les réservations directes ont progressé de +84 % sur les trois mois suivants, à volume de visites constant.
+          Pour un site hôtelier lent, relevez les données terrain et laboratoire des pages clés avant intervention. Optimisez les images, réduisez les scripts inutiles et testez le moteur de réservation sur mobile. Comparez les mêmes pages et appareils après mise en ligne ; analysez séparément les réservations, en tenant compte de la saisonnalité et de la qualité du suivi. Aucun résultat client mesuré n'est revendiqué. Consultez la <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" class="underline">documentation Core Web Vitals de Google</a> et notre <a href="/services/site-web-hotel" class="underline">service de création de site hôtelier</a>.
         </p>
       </div>
 
       <h2 class="text-2xl font-bold mt-10 mb-4">1. L'impact financier direct de la lenteur sur vos réservations</h2>
       <p class="mb-4">Les études de référence de Google et Deloitte Digital sur l'industrie du voyage révèlent une corrélation implacable entre rapidité et chiffre d'affaires :</p>
       <ul class="list-disc pl-6 space-y-2 mb-6 text-sm text-primary/85 leading-relaxed">
-        <li><strong>+0,1 seconde</strong> d'amélioration de la vitesse de chargement mobile génère une hausse de <strong>+8,6 % du taux de conversion</strong> dans l'hôtellerie.</li>
-        <li><strong>53 % des internautes mobiles</strong> quittent immédiatement une page qui met plus de <strong>3 secondes</strong> à s'afficher.</li>
-        <li>Un site lent dégrade votre score de qualité publicitaire sur Google Ads et Meta Ads, ce qui augmente directement votre coût par clic (CPC) de 20 à 40 %.</li>
+        <li>Une amélioration des performances mobiles peut réduire les frictions ; son effet sur les conversions doit être mesuré sur votre propre site.</li>
+        <li>Mesurez les abandons et les réservations sur vos pages, sans appliquer un taux d'abandon universel.</li>
+        <li>L'expérience de la page de destination peut influencer les performances Google Ads, mais le CPC varie selon les enchères, le ciblage et d'autres facteurs. Aucun surcoût fixe ne peut être présumé.</li>
       </ul>
 
       <div class="overflow-x-auto my-6">

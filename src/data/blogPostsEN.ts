@@ -31,7 +31,7 @@ export const blogPostsEN: BlogPostItem[] = [
       <div class="bg-primary/5 border-l-4 border-accent p-6 rounded-r-2xl mb-8">
         <div class="text-lg font-bold text-accent mb-2">Strategic Summary &amp; Key Figures</div>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          In most riads we advise across Marrakech, Fes, and Essaouira, owners know their nominal Booking.com commission rate (15% to 18%+). Yet very few calculate what this represents in Moroccan Dirhams over a full year: often exceeding <strong>200,000 MAD</strong> lost on an 8-room property. This guide starts with this exact calculation, then provides a pragmatic method to prioritize direct booking levers without lowering room rates or cutting ties with OTAs that provide valuable top-of-funnel reach.
+          This guide uses an illustrative eight-room riad to explain annual OTA distribution costs. Replace the assumptions with actual revenue, contracted commissions and distribution expenses. The goal is to compare channels, not assume every direct booking is more profitable. See our <a href="/en/blog/direct-booking-website-cost-morocco" class="underline">direct booking website cost guide</a>.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export const blogPostsEN: BlogPostItem[] = [
       </div>
 
       <h2 class="text-2xl font-bold mt-10 mb-4">1. Calculating the True Cost of an OTA Room Night</h2>
-      <p class="mb-4">The visible cost is the contract commission, typically 15% to 18% for standard accounts, and higher with visibility boosters. The actual economic cost is significantly higher, because it encompasses hidden overhead and rate erosion that rarely appear on monthly statements.</p>
+      <p class="mb-4">Start with the commission rate in your signed OTA agreement and actual invoices. Include optional visibility fees, discounts and other charges only where they apply. Compare against the incremental costs of direct acquisition.</p>
 
       <div class="overflow-x-auto my-6 border border-primary/10 rounded-xl shadow-xs">
         <table class="min-w-full divide-y divide-primary/10 text-sm">
@@ -1038,7 +1038,7 @@ export const blogPostsEN: BlogPostItem[] = [
         <li><strong>Ongoing Technical Maintenance:</strong> Core updates, security patches, and PMS widget synchronization checks prevent revenue leaks. An unmaintained hospitality website degrades within months.</li>
       </ul>
 
-      <p class="mb-4">Additionally, factor in direct booking transaction fees (payment gateways like CMI or Stripe at 1.5% to 3%, plus PMS subscription fees). <strong>While a direct booking is not 100% free of transaction costs, paying 2.5% in payment processing is exponentially more profitable than surrendering 18% to 22% to an OTA.</strong></p>
+      <p class="mb-4">Include actual merchant payment fees, booking-engine charges, PMS subscriptions, maintenance and media spend. A direct booking is not free; compare net contribution per booking using contracted rates. See our <a href="/en/services/direct-booking" class="underline">booking-system integration scope</a>.</p>
 
       <div class="my-6 p-5 bg-amber-50/80 border-l-4 border-amber-600 rounded-r-2xl">
         <div class="flex items-center gap-2 font-bold text-amber-900 text-sm mb-1">
@@ -1882,7 +1882,7 @@ export const blogPostsEN: BlogPostItem[] = [
       <div class="my-6 p-5 bg-primary/5 border-l-4 border-primary rounded-r-2xl">
         <p class="text-sm font-semibold text-primary mb-1">Observed Field Case :</p>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          Historic 7-room riad located in the Fes Medina. Initial situation: 81% OTA dependence, Google Business Profile claimed but poorly completed (missing direct booking link, category set to generic "Hotel", zero photo updates in 18 months). Over a 4-month optimization cycle (category correction to "Riad" and "Guest House", implementation of JSON-LD Hotel schema, bi-weekly photo publishing, and geo-targeted landing page creation): organic direct website clicks grew by +145%, and direct bookings increased from 6 to 22 per month without spending a single euro on pay-per-click advertising.
+          Consider a small riad with an incomplete Business Profile and limited local pages. First verify the lodging category and attributes, then check booking links, create useful room and location pages, and measure profile interactions, organic clicks and attributable bookings against a dated baseline. This is a proposed workflow, not a documented outcome. See our <a href="/en/services/hotel-seo" class="underline">hotel SEO service and deliverables</a> and <a href="https://support.google.com/business/answer/7091?hl=en" class="underline">Google's local ranking guidance</a>.
         </p>
       </div>
 
@@ -1927,7 +1927,7 @@ export const blogPostsEN: BlogPostItem[] = [
           <span>💡</span> EXPERT TIP
         </div>
         <p class="text-sm text-emerald-950/90 leading-relaxed mb-0">
-          Ensure your primary category on Google Business Profile is accurately defined. In Morocco, selecting "Riad" or "Bed & Breakfast" instead of the broad "Hotel" immediately eliminates 80% of unfair competition against 500-room multinational resort chains, giving you immediate priority in localized searches for authentic heritage stays.
+          Select the most specific available category that accurately describes your business. Category changes alone do not guarantee priority: local results depend on factors including relevance, distance and prominence. Verify the available lodging attributes and follow <a href="https://support.google.com/business/answer/7091?hl=en" class="underline">Google's official local ranking guidance</a>.
         </p>
       </div>
 
@@ -2012,7 +2012,7 @@ export const blogPostsEN: BlogPostItem[] = [
       <div class="my-6 p-5 bg-primary/5 border-l-4 border-primary rounded-r-2xl">
         <p class="text-sm font-semibold text-primary mb-1">Observed Field Case :</p>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          Charming 9-suite riad in Marrakech. Previous setup: a basic generic channel manager connected to an outdated WordPress iframe plugin. Rates required manual daily updating, and booking confirmations took up to 25 minutes to sync with Booking.com, resulting in 4 severe double-bookings during peak New Year holiday season. Following a migration to a cloud-native PMS with instantaneous bi-directional channel management, multi-currency credit card processing, and an integrated mobile-first booking widget: zero overbookings recorded in 12 months, and mobile direct conversion rate jumped from 0.8% to 2.4%.
+          Consider a riad with delayed inventory updates and a difficult mobile booking flow. Document the current connection, compare supported APIs or widgets, and test reservations, cancellations, duplicate events, payment failures and inventory conflicts before switching. Track actual synchronization errors and booking completion after launch. No specific conversion improvement or zero-overbooking result is claimed. See our <a href="/en/services/direct-booking" class="underline">direct booking integration guide and service</a>.
         </p>
       </div>
 
@@ -2093,7 +2093,7 @@ export const blogPostsEN: BlogPostItem[] = [
         </div>
         <div class="p-5 bg-white border border-primary/10 rounded-2xl shadow-xs">
           <h3 class="font-bold text-base text-primary mb-2">Should we take full payment or a deposit upon booking?</h3>
-          <p class="text-sm text-primary/80 leading-relaxed mb-0">For independent riads, securing a 30% to 50% deposit via credit card at the time of booking maximizes direct conversion while virtually eliminating guest no-shows.</p>
+          <p class="text-sm text-primary/80 leading-relaxed mb-0">Choose deposit and cancellation terms based on your property policies, payment provider, guest needs and applicable rules. Monitor booking completion, cancellations and no-shows; no deposit percentage guarantees conversion.</p>
         </div>
       </div>
     
@@ -2160,7 +2160,7 @@ export const blogPostsEN: BlogPostItem[] = [
       <div class="my-6 p-5 bg-primary/5 border-l-4 border-primary rounded-r-2xl">
         <p class="text-sm font-semibold text-primary mb-1">Observed Field Case :</p>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          Luxury camp featuring 12 Saharan suites in the Agafay Desert (45 min from Marrakech). Initial baseline: 72% of bookings came via local tour agencies and OTAs at an average net realized rate of 1,650 MAD per tent (after wholesale discounts and commission fees). Following the launch of an experiential direct booking funnel bundling round-trip private 4x4 transport and an astronomy dinner experience: direct booking share climbed to 58% within 5 months, average direct order value reached 2,850 MAD per night, and net operational margin surged by +42%.
+          Consider a desert camp that sells through agencies and its own website. Compare the net contribution per booking by channel, including transfers, meals, advertising, payment fees and partner commissions. Test a clearly described direct package, then compare confirmed bookings, cancellation rates and contribution margin over comparable periods. This is a proposed measurement framework, not a client outcome. Explore our <a href="/en/services/hotel-digital-marketing" class="underline">hospitality acquisition services</a>.
         </p>
       </div>
 
@@ -2305,7 +2305,7 @@ export const blogPostsEN: BlogPostItem[] = [
       <div class="my-6 p-5 bg-primary/5 border-l-4 border-primary rounded-r-2xl">
         <p class="text-sm font-semibold text-primary mb-1">Observed Field Case :</p>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          Licensed tourist transport and excursion agency based in Marrakech (fleet of 6 Mercedes vans and 2 minibuses). In 2024, 78% of bookings came via Viator and GetYourGuide at a 25% average commission, driving net revenue down to €26.25 per seat on €35 retail tickets. Following the launch of an ultra-fast mobile booking website with instant WhatsApp chat and deposit card payments, coupled with hyper-local Google Search campaigns targeting English and French-speaking travelers in Marrakech: direct sales hit 51% within 4 months at an elevated direct rate of €45 per passenger (with private guide and authentic lunch included). Net operating profit per vehicle increased by +54%.
+          Consider an excursion provider comparing platform sales with direct inquiries. At an illustrative EUR 35 ticket price and assumed 25% commission, EUR 26.25 remains before operating costs. Compare this with the direct-channel contribution after advertising, payment and service costs. Track confirmed bookings rather than treating WhatsApp clicks as sales. This calculation is hypothetical, not a verified client result. See our <a href="/en/services/google-ads-morocco" class="underline">Google Ads management scope</a>.
         </p>
       </div>
 
@@ -2417,16 +2417,16 @@ export const blogPostsEN: BlogPostItem[] = [
       <div class="my-6 p-5 bg-primary/5 border-l-4 border-primary rounded-r-2xl">
         <p class="text-sm font-semibold text-primary mb-1">Observed Field Case :</p>
         <p class="text-sm text-primary/80 leading-relaxed mb-0">
-          8-suite riad in the Fes Medina. The property's website (built on a bloated WordPress theme with 24 active plugins) registered a dismal Google PageSpeed Mobile score of 22/100, with a Largest Contentful Paint (LCP) of 8.4 seconds. Mobile bounce rate stood at 71%, and the direct booking engine conversion rate hovered at just 0.4%. Following a comprehensive performance overhaul (converting all images to WebP/AVIF, eliminating unnecessary third-party tracking scripts, implementing edge caching, and streamlining DOM elements): mobile PageSpeed soared to 96/100, and LCP dropped to 1.3 seconds. Mobile bounce rate fell to 31%, and direct reservations surged by +84% over the subsequent three months at identical visitor traffic levels.
+          For a slow hotel website, record field and lab metrics on key page types before making changes. Optimize the hero image, reduce unnecessary scripts and test the booking widget on mobile. Compare the same routes and devices after release; assess booking completion separately and account for traffic mix, seasonality and consent. No measured client uplift is claimed. Consult <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" class="underline">Google's Core Web Vitals guidance</a> and our <a href="/en/services/hotel-website-design" class="underline">hotel website design service</a>.
         </p>
       </div>
 
       <h2 class="text-2xl font-bold mt-10 mb-4">1. The Direct Financial Cost of Website Latency</h2>
       <p class="mb-4">Landmark studies by Google and Deloitte Digital across travel and hospitality prove an undeniable correlation between load speed and revenue:</p>
       <ul class="list-disc pl-6 space-y-2 mb-6 text-sm text-primary/85 leading-relaxed">
-        <li>A mere <strong>0.1-second improvement</strong> in mobile site speed yields an average <strong>+8.6% boost in conversion rates</strong> for travel properties.</li>
-        <li><strong>53% of mobile travelers</strong> abandon a website immediately if it takes longer than <strong>3 seconds</strong> to render.</li>
-        <li>Slow mobile pages degrade your Quality Score on Google Ads and Meta Ads, directly increasing your cost-per-click (CPC) by 20% to 40%.</li>
+        <li>Improving mobile performance can reduce friction; the conversion effect must be measured on your own website.</li>
+        <li>Measure abandonment and booking completion on your own pages instead of assuming a universal abandonment rate.</li>
+        <li>Landing-page experience can affect Google Ads performance, but cost per click varies with auctions, targeting and other factors. Do not assume a fixed increase.</li>
       </ul>
 
       <div class="overflow-x-auto my-6">
