@@ -32,7 +32,7 @@ export default function About() {
             Engineered for <span className="italic">Hospitality Growth</span>
           </h1>
           <p className="text-lg md:text-xl text-bg-light/85 leading-relaxed" id="about-hero-desc">
-            We are not a traditional, slow-moving advertising agency. We are a specialized team of developers, SEO engineers, and conversion strategists dedicated to helping Moroccan hotels, luxury riads, and boutique travel brands break free from OTA dependency and capture direct booking revenue.
+            Discover Urunk's approach to website development, search visibility and acquisition measurement for hotels, riads and businesses in Morocco.
           </p>
         </div>
       </Section>
@@ -49,10 +49,10 @@ export default function About() {
                 Morocco's tourism sector is experiencing a historic renaissance. From the vibrant alleyways of the Marrakech Medina to the majestic dunes of Merzouga and the elegant coastal retreats of Taghazout, travelers from around the globe are seeking authentic Moroccan experiences. Yet, many independent riads, boutique hotels, and luxury desert camps continue to lose [À CONFIRMER] of their gross revenue to online travel agencies (OTAs) simply because their own digital architecture is inadequate.
               </p>
               <p>
-                We founded Urunk because we observed a profound disconnect in the Moroccan digital landscape. Property owners were routinely sold generic, slow, or outdated WordPress templates by generalist marketing agencies. These templates had zero understanding of hotel property management systems (PMS), direct booking engine integrations, multi-currency payment gateways, or competitive travel SEO. The result was high web traffic but incredibly low conversion rates, forcing properties to remain entirely dependent on OTAs for occupancy.
+                Our work starts with the needs of each property or business: booking journeys, quote requests, technical integrations and visibility in relevant searches. We agree the deliverables, access requirements, responsibilities and measurement plan before work begins.
               </p>
               <p>
-                Our mission is unambiguous: To provide luxury riads, boutique hotels, and premium tour operators with the sovereign digital infrastructure required to capture high-intent international travelers, streamline direct reservations, and dramatically expand their net operating margins. We believe that your website should not be a static brochure; it must be the single most profitable sales channel in your entire business.
+                We help hotels, riads and businesses improve their website, search visibility and acquisition process. The right scope depends on the existing systems, audience, budget and available measurement data.
               </p>
             </div>
             <div className="mt-8">
@@ -149,14 +149,14 @@ export default function About() {
             <p className="text-sm font-medium text-accent tabular-nums mb-2">03</p>
             <h3 className="text-primary mb-3">Seamless PMS Sync</h3>
             <p className="text-primary/80 text-base leading-relaxed">
-              An isolated website is useless. We seamlessly integrate frictionless booking engines directly with industry-leading Property Management Systems (PMS) like Cloudbeds, Mews, Little Hotelier, or custom APIs. Your live room availability and real-time rates remain perfectly synchronized across all systems.
+              We assess the existing booking engine and the integration options supported by the provider, then optimize the mobile booking path and measure conversion where tracking is available.
             </p>
           </div>
           <div id="pillar-card-4">
             <p className="text-sm font-medium text-accent tabular-nums mb-2">04</p>
             <h3 className="text-primary mb-3">High-ROAS Paid Media</h3>
             <p className="text-primary/80 text-base leading-relaxed">
-              We design and manage highly focused Google Ads, Meta Ads (Instagram and Facebook), and TripAdvisor campaigns. By targeting active travelers at the precise moment of booking intent or re-engaging past website visitors, we maintain exceptional return on ad spend (ROAS).
+              We plan Google Ads, Meta Ads and other paid campaigns around the agreed audience, budget and conversion setup. We review search terms, lead quality and available booking data; return on ad spend depends on the market and is not guaranteed.
             </p>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function About() {
             <h3 className="text-bg-light mb-6">Our Commitment to Transparency</h3>
             <ul className="divide-y divide-bg-light/15 text-bg-light/90 text-base leading-relaxed">
               <li className="pb-4">
-                <strong>90-Day Guarantee & 15 Days' Notice:</strong> Our retainer services are backed by a 90-day performance guarantee. Cancel anytime with a simple 15 days' notice—no lock-in.
+                <strong>Written Scope & Commercial Terms:</strong> Each proposal sets out deliverables, milestones, fees, access, third-party costs, reporting and cancellation terms. Performance outcomes are not guaranteed.
               </li>
               <li className="py-4">
                 <strong>100% Asset & Ad-Account Ownership:</strong> You retain complete ownership of your website source code, Google Ads, Meta Ads, and TripAdvisor ad accounts. If you ever pause our collaboration, all data and campaigns remain entirely yours.

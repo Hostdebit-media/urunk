@@ -21,7 +21,7 @@ export default function WorkIndex() {
       "@type": "CollectionPage",
       "@id": "https://urunk.com/realisations#webpage",
       "name": "Réalisations & Études de Cas | Urunk",
-      "description": "Découvrez les réalisations, études de cas et résultats concrets d'Urunk pour les hôtels, riads, tour-opérateurs et marques au Maroc.",
+      "description": "Découvrez des scénarios pédagogiques d’acquisition pour les hôtels, riads, tour-opérateurs et entreprises B2B au Maroc. Chaque exemple précise ses hypothèses, les actions proposées et les indicateurs de mesure.",
       "url": "https://urunk.com/realisations",
       "inLanguage": "fr-MA"
     },
@@ -29,7 +29,7 @@ export default function WorkIndex() {
       type: "Article",
       url: "https://urunk.com/realisations",
       headline: "Réalisations & Études de Cas Clients | Urunk",
-      description: "Découvrez nos études de cas et réalisations concrètes démontrant comment des hôtels et agences au Maroc ont augmenté leurs réservations directes.",
+      description: "Découvrez des scénarios pédagogiques d’acquisition pour les hôtels, riads, tour-opérateurs et entreprises au Maroc, avec leurs hypothèses et leurs limites.",
       datePublished: "2026-01-18",
       lang: "fr"
     })
@@ -39,28 +39,28 @@ export default function WorkIndex() {
     <div className="w-full bg-bg-light text-primary">
       <SEO
         title="Réalisations & Études de Cas Clients | Urunk"
-        description="Découvrez nos études de cas et réalisations concrètes démontrant comment des hôtels et agences au Maroc ont augmenté leurs réservations directes avec Urunk."
+        description="Découvrez des scénarios pédagogiques d’acquisition pour les hôtels, riads, tour-opérateurs et entreprises au Maroc, avec leurs hypothèses et leurs limites."
         schema={schema}
       />
 
       <Section tone="dark" className="pt-28 md:pt-36">
         <div className="max-w-4xl">
           <p className="text-sm font-medium text-bg-light/75 mb-4">
-            Études de Cas &amp; Résultats Clients
+            Réalisations &amp; Scénarios Illustratifs
           </p>
           <h1 className="font-serif text-bg-light mb-6 text-balance">
             Nos <span className="italic">Réalisations</span>
           </h1>
           <p className="text-lg md:text-xl text-bg-light/85 max-w-[62ch] leading-relaxed mb-8">
-            Découvrez nos études de cas concrètes et les architectures de croissance déployées par Urunk pour les hôtels, riads, tour-opérateurs et professionnels au Maroc.
+            Les exemples ci-dessous sont des scénarios pédagogiques, sauf indication explicite de résultats clients vérifiés. Ils présentent les enjeux, les actions proposées, les indicateurs de mesure et les limites.
           </p>
 
           <div className="bg-primary-light/80 border border-white/20 p-6 md:p-8 rounded-sm">
             <p className="text-sm font-semibold text-accent uppercase tracking-wider mb-2">
-              Synthèse des Résultats Client
+              Scénarios Illustratifs
             </p>
             <p className="text-base text-bg-light/95 leading-relaxed m-0 font-medium">
-              Nos clients hôteliers et touristiques ont enregistré une hausse moyenne de <strong className="text-white font-bold">+40 % à +65 % de réservations directes</strong> en moins de 90 jours grâce à nos architectures web sur-mesure et à l'élimination des commissions d'OTA.
+              Les scénarios ci-dessous sont pédagogiques, sauf indication explicite de résultats clients vérifiés. Ils expliquent comment définir le coût d'acquisition, la part des réservations directes, la visibilité locale et le ROAS. Les chiffres sont des hypothèses, pas des résultats clients.
             </p>
           </div>
         </div>
@@ -75,10 +75,10 @@ export default function WorkIndex() {
             Comment les Architectures Urunk Propulsent Votre Croissance Directe
           </h2>
           <p className="text-primary/85 leading-relaxed mb-5">
-            Nos modèles stratégiques constituent des références méthodologiques d&apos;évaluation pour les secteurs hôteliers, touristiques et B2B au Maroc. Nous réfutons les approches génériques de refonte visuelle ou de campagnes de communication superficielles. Une croissance pérenne s&apos;appuie sur des architectures logicielles optimisées sous React et un ciblage scientifique de l&apos;intention de recherche locale.
+            Les dossiers ci-dessous sont des scénarios pédagogiques pour les secteurs hôteliers, touristiques et B2B au Maroc. Ils présentent les enjeux, les actions proposées, les indicateurs de mesure et les hypothèses. Les résultats chiffrés ne sont pas des résultats clients vérifiés.
           </p>
           <p className="text-primary/85 leading-relaxed mb-10">
-            En orchestrant des tunnels de conversion directe, nos modèles hôteliers éliminent l&apos;érosion des marges liée aux intermédiaires (les commissions des OTA oscillent de [À CONFIRMER]), augmentant vos réservations directes de +40 % en 4 à 6 semaines. Pour les PME et industries B2B, nous structurons des campagnes organiques d&apos;autorité pour acheminer des prospects ultra-qualifiés, réduisant de -35 % le coût par acquisition. Découvrez ci-dessous nos cadres stratégiques pour chaque secteur.
+            Les scénarios distinguent les réservations directes des demandes de devis B2B. Pour chaque projet, le coût d’acquisition, la qualité des demandes et les limites d’attribution doivent être définis avant de comparer les résultats.
           </p>
 
           <Hairline className="mb-8" />
@@ -92,7 +92,7 @@ export default function WorkIndex() {
                 1. Optimisation des Réservations Directes
               </h4>
               <p className="text-sm text-primary/80 leading-relaxed">
-                Nous raccordons et synchronisons vos PMS et Channel Managers directement à des structures front-end optimisées. Cela supprime les commissions intermédiaires, accélère les tunnels d&apos;achat et sécurise la collecte des acomptes bancaires de manière native.
+                Nous vérifions les possibilités d’intégration du moteur de réservation et testons les parcours convenus : disponibilité, réservation, annulation et paiement. Une réservation directe peut éviter une commission OTA, mais d’autres frais peuvent s’appliquer.
               </p>
             </div>
             <div>
@@ -100,7 +100,7 @@ export default function WorkIndex() {
                 2. Autorité de Recherche Locale
               </h4>
               <p className="text-sm text-primary/80 leading-relaxed">
-                Nous captons l&apos;intention de recherche multilingue (français, anglais, arabe, allemand) sur vos marchés émetteurs. Nos structures de données locales JSON-LD et notre indexation sémantique garantissent un positionnement hôtelier de premier choix.
+                Nous relions les recherches pertinentes aux pages de services et de zones, puis suivons la visibilité avec les données disponibles. Le classement dépend de la concurrence, de la pertinence et d’autres facteurs ; aucun positionnement n’est garanti.
               </p>
             </div>
             <div>
@@ -108,7 +108,7 @@ export default function WorkIndex() {
                 3. Ingénierie Edge &amp; Vitesse de Pointe
               </h4>
               <p className="text-sm text-primary/80 leading-relaxed">
-                En réduisant le poids de nos bundles applicatifs et en propulsant l&apos;ensemble de nos livrables sur le réseau mondial de serveurs Cloudflare Workers, nous offrons un affichage instantané ([À CONFIRMER]), empêchant les mobinautes de quitter votre site.
+                Nous optimisons les images, les scripts et la diffusion, puis mesurons les performances sur des pages et appareils représentatifs. Les temps de chargement dépendent de la page, du réseau, de l’appareil et des services tiers.
               </p>
             </div>
             <div>
@@ -116,7 +116,7 @@ export default function WorkIndex() {
                 4. Conformité &amp; Protection des Données
               </h4>
               <p className="text-sm text-primary/80 leading-relaxed">
-                Chacune de nos conceptions respecte scrupuleusement les exigences de la norme WCAG 2.2 AA. Nous configurons nativement Google Consent Mode v2, protégeant ainsi la confidentialité de vos utilisateurs tout en maintenant un suivi analytique rigoureux.
+                Nous vérifions l’accessibilité, les en-têtes de sécurité et les paramètres de mesure avec consentement selon les exigences convenues. La couverture du suivi dépend du consentement, des accès et des outils utilisés.
               </p>
             </div>
           </div>

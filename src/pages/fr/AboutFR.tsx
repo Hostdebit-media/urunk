@@ -32,7 +32,7 @@ export default function AboutFR() {
             Conçus pour la <span className="italic">Croissance Hôtelière</span>
           </h1>
           <p className="text-lg md:text-xl text-bg-light/85 leading-relaxed" id="about-hero-desc-fr">
-            Nous ne sommes pas une agence de publicité traditionnelle et lente. Nous sommes une équipe spécialisée de développeurs, d'ingénieurs SEO et de stratèges en conversion, dédiés à aider les hôtels marocains, les riads de luxe et les marques de voyage indépendantes à s'affranchir de la dépendance aux OTA pour capter des réservations directes.
+            Découvrez la démarche Urunk : cadrage, conception web, référencement et mesure des acquisitions pour les hôtels, riads et entreprises au Maroc.
           </p>
         </div>
       </Section>
@@ -49,10 +49,10 @@ export default function AboutFR() {
                 Le secteur du tourisme au Maroc vit une renaissance historique. Des ruelles vibrantes de la médina de Marrakech aux dunes majestueuses de Merzouga, en passant par les retraites côtières de Taghazout, les voyageurs du monde entier recherchent des expériences marocaines authentiques. Pourtant, de nombreux riads indépendants, hôtels-boutiques et camps de luxe dans le désert continuent de perdre [À CONFIRMER] de leur chiffre d'affaires brut au profit des agences de voyage en ligne (OTA), simplement parce que leur propre infrastructure digitale est inadaptée.
               </p>
               <p>
-                Nous avons fondé Urunk après avoir constaté un décalage profond sur le marché marocain. Les propriétaires d'établissements achetaient régulièrement des modèles de sites web lents, génériques et dépassés auprès d'agences généralistes. Ces prestataires n'avaient aucune compréhension des systèmes de gestion hôtelière (PMS), des intégrations de moteurs de réservation directe, des passerelles de paiement multidevises ou des exigences spécifiques du SEO touristique. En conséquence, malgré un trafic web parfois correct, les taux de conversion restaient désespérément bas, maintenant les établissements sous la dépendance totale des OTA.
+                Notre démarche part des besoins de chaque établissement ou entreprise : parcours de réservation, demandes de devis, intégrations techniques et visibilité dans les recherches pertinentes. Nous définissons les livrables, les accès, les responsabilités et le plan de mesure avant le démarrage.
               </p>
               <p>
-                Notre mission est sans ambiguïté : fournir aux riads de luxe, hôtels de charme et voyagistes l'infrastructure technologique souveraine nécessaire pour capter les voyageurs internationaux qualifiés, simplifier les réservations directes et optimiser significativement leurs marges nettes. Nous pensons que votre site web ne doit pas être une simple brochure en ligne, mais le canal de vente le plus rentable de votre entreprise.
+                Nous aidons les hôtels, riads et entreprises à améliorer leur site web, leur visibilité dans les recherches et leur acquisition. Le périmètre dépend des systèmes existants, du public visé, du budget et des données disponibles.
               </p>
             </div>
             <div className="mt-8">
@@ -149,14 +149,14 @@ export default function AboutFR() {
             <p className="text-sm font-medium text-accent tabular-nums mb-2">03</p>
             <h3 className="text-primary mb-3">Synchronisation PMS Transparente</h3>
             <p className="text-primary/80 text-base leading-relaxed">
-              Un site web isolé est inefficace. Nous intégrons des moteurs de réservation fluides directement connectés aux meilleurs PMS du marché (Cloudbeds, Mews, Little Hotelier, ou des APIs sur mesure). Vos disponibilités réelles et vos tarifs sont synchronisés en temps réel et sans erreur.
+              Nous vérifions les possibilités d’intégration du moteur de réservation existant, puis optimisons le parcours mobile et mesurons les conversions lorsque le suivi est disponible.
             </p>
           </div>
           <div id="pillar-card-4-fr">
             <p className="text-sm font-medium text-accent tabular-nums mb-2">04</p>
             <h3 className="text-primary mb-3">Publicité à fort ROAS</h3>
             <p className="text-primary/80 text-base leading-relaxed">
-              Nous concevons et gérons des campagnes hautement ciblées sur Google Ads, Meta Ads (Instagram et Facebook) et TripAdvisor. En captant l'intention des voyageurs actifs ou en réengageant les anciens visiteurs, nous assurons un excellent retour sur investissement publicitaire (ROAS).
+              Nous préparons les campagnes Google Ads, Meta Ads et autres leviers payants selon le public, le budget et le dispositif de mesure convenus. Nous analysons les requêtes, la qualité des demandes et les réservations disponibles ; le ROAS dépend du marché et n’est pas garanti.
             </p>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function AboutFR() {
             <h3 className="text-bg-light mb-6">Notre engagement pour la transparence totale</h3>
             <ul className="divide-y divide-bg-light/15 text-bg-light/90 text-base leading-relaxed">
               <li className="pb-4">
-                <strong>Garantie 90 Jours & Préavis de 15 Jours :</strong> Nos abonnements de gestion sont assortis d'une garantie de performance de 90 jours. Résiliez à tout moment avec un simple préavis de 15 jours, sans engagement.
+                <strong>Périmètre écrit & conditions commerciales :</strong> Chaque devis précise les livrables, les étapes, les honoraires, les accès, les frais tiers, le reporting et les conditions de résiliation. Aucun résultat commercial n’est garanti.
               </li>
               <li className="py-4">
                 <strong>Propriété à 100 % des Actifs & Comptes Publicitaires :</strong> Vous conservez la propriété légale exclusive de votre code source, de votre base de données et de vos comptes Google Ads, Meta Ads et TripAdvisor. Si vous faites une pause, tout reste à vous.
