@@ -34,10 +34,13 @@ for(const file of manifest.files){
   assert.ok(localCss.includes('/assets/urunk-fonts-v45/'+filename),'font CSS missing '+filename);
 }
 fs.writeFileSync(path.join(outputDir,'fonts.css'),localCss);
-for(const [name,license] of Object.entries(manifest.licenses||{})){
-  assert.match(name,/^[A-Za-z0-9._-]+\.txt$/,'unexpected font license filename');
-  fs.writeFileSync(path.join(outputDir,name),license);
+const licenseFiles=[];
+for(const item of manifest.licenses||[]){
+  assert.match(item.f,/^[A-Za-z0-9._-]+$/,'unexpected font license family');
+  const name=item.f+'-OFL.txt';
+  fs.writeFileSync(path.join(outputDir,name),item.license);
+  licenseFiles.push(name);
 }
-const report={version:'v45',files:written,cssBytes:Buffer.byteLength(localCss),licenses:Object.keys(manifest.licenses||{}),source:'ops/font-assets-v45.json'};
+const report={version:'v45',files:written,cssBytes:Buffer.byteLength(localCss),licenses:licenseFiles,source:'ops/font-assets-v45.json'};
 fs.writeFileSync(path.join(outputDir,'asset-report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));

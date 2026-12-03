@@ -85,7 +85,8 @@ const localFontCssPath=path.join(dist,'assets/urunk-fonts-v45/fonts.css');
 const localFontCssExists=fs.existsSync(localFontCssPath);
 const localFontCss=localFontCssExists?fs.readFileSync(localFontCssPath,'utf8'):'';
 const externalFontReferences=/fonts\.gstatic\.com|fonts\.googleapis\.com/.test(localFontCss);
-const missingFontLicenses=Object.keys(fontManifest.licenses||{}).filter(name=>!fs.existsSync(path.join(dist,'assets/urunk-fonts-v45',name)));
+const fontLicenseFiles=(fontManifest.licenses||[]).map(item=>item.f+'-OFL.txt');
+const missingFontLicenses=fontLicenseFiles.filter(name=>!fs.existsSync(path.join(dist,'assets/urunk-fonts-v45',name)));
 
 const sourceBlob=sourceText.map(item=>item.text).join('\n');
 const staleSourcePatches=[];
