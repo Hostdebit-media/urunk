@@ -1,4 +1,5 @@
 import { normalizeLeadAttribution } from '../utils/attribution';
+import { dispatchCrmNotification, persistCrmLeadAndQueue, type CrmRuntimeEnv } from './crmApi';
 /**
  * Server-side Lead Capture & Transactional Email Handler (/api/contact)
  * Compatible with Cloudflare Workers (edge runtime) and Vite Node dev server.
@@ -16,8 +17,7 @@ export interface ContactRateLimiterBinding {
   limit: (options: { key: string }) => Promise<{ success: boolean }>;
 }
 
-export interface ContactEnv {
-  RESEND_API_KEY?: string;
+export interface ContactEnv extends CrmRuntimeEnv {
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
   ALLOWED_ORIGINS?: string;
@@ -36,6 +36,7 @@ export interface ContactHandlerOptions {
   now?: number;
   allowForwardedDevOrigin?: string;
   edgeCache?: ContactEdgeCache | null;
+  waitUntil?: (promise: Promise<unknown>) => void;
 }
 
 export type ContactFormSource =
@@ -54,8 +55,6 @@ const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const MAX_RATE_LIMIT_KEYS = 2000;
-const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const RESEND_TIMEOUT_MS = 8000;
 
 const DEFAULT_PRODUCTION_ORIGINS = [
   'https://urunk.com',
@@ -65,10 +64,8 @@ const DEFAULT_PRODUCTION_ORIGINS = [
 ];
 
 const VALID_SOURCES = new Set<ContactFormSource>([
-  'contact_page_fr',
-  'contact_page_en',
-  'home_audit_fr',
-  'home_audit_en',
+  'contact_page_fr', 'contact_page_en', 'home_audit_fr', 'home_audit_en',
+  'service_page_fr', 'service_page_en',
 ]);
 
 const rateLimitStore = new Map<string, RateLimitBucket>();
@@ -500,7 +497,11 @@ export async function handleContactRequest(
   }
 
   const data = rawPayload as Record<string, unknown>;
-  const attribution = normalizeLeadAttribution(data.attribution);
+  const rawAttribution = data.attribution;
+  const analyticsConsent =
+    !!rawAttribution && typeof rawAttribution === 'object' && !Array.isArray(rawAttribution) &&
+    (rawAttribution as Record<string, unknown>).consent_analytics === true;
+  const attribution = normalizeLeadAttribution(rawAttribution);
   const lang = data.lang === 'en' ? 'en' : 'fr';
   const rawSource = typeof data.source === 'string' ? data.source : '';
   const source: ContactFormSource = VALID_SOURCES.has(rawSource as ContactFormSource)
@@ -707,178 +708,95 @@ export async function handleContactRequest(
       ? stripControlChars(data.pageUrl, false).trim().slice(0, 200)
       : '';
 
-  // 4. Verify server-side email provider secret and recipient configuration before attempting delivery
-  const resendApiKey = (env.RESEND_API_KEY || '').trim();
-  const recipientList = stripControlChars(
-    env.CONTACT_TO_EMAIL || 'contact@urunk.com',
-    false
-  )
-    .split(',')
-    .map((addr) => addr.trim().replace(/^["']+|["']+$/g, '').trim())
+  // 4. Build the transactional notification. CRM persistence is mandatory; provider delivery is retried from D1.
+  const configuredRecipients = stripControlChars(env.CONTACT_TO_EMAIL || 'contact@urunk.com', false)
+    .split(',').map((addr) => addr.trim().replace(/^["']+|["']+$/g, '').trim())
     .filter((addr) => isValidEmailAddress(addr));
-  const fromEmail = normalizeSenderAddress(env.CONTACT_FROM_EMAIL);
-
-  if (!resendApiKey || recipientList.length === 0 || !fromEmail) {
-    logSafeContactEvent('warn', {
-      status: 503,
-      code: 'EMAIL_PROVIDER_UNCONFIGURED',
-      source,
-      lang,
-      durationMs: (options.now ?? Date.now()) - startTime,
-    });
-    return jsonResponse(
-      503,
-      { ok: false, code: 'EMAIL_PROVIDER_UNCONFIGURED' },
-      corsHeaders
-    );
-  }
-
-  // Concurrent in-flight duplicate guard (prevents simultaneous double-POST race conditions)
-  const payloadFingerprint = `fp_${fnv1aHex(
-    `${ipHash}|${source}|${name.toLowerCase()}|${validEmail.toLowerCase()}|${validPhone}|${business.toLowerCase()}|${service.toLowerCase()}|${message}`
-  )}`;
-  if (inFlightSubmissions.has(payloadFingerprint)) {
-    logSafeContactEvent('warn', {
-      status: 409,
-      code: 'DUPLICATE_SUBMISSION',
-      source,
-      lang,
-      durationMs: (options.now ?? Date.now()) - startTime,
-    });
-    return jsonResponse(409, { ok: false, code: 'DUPLICATE_SUBMISSION' }, corsHeaders);
-  }
-
-  const subjectLeadLabel = business ? `${business} (${name})` : name;
-  const rawSubject = `[Urunk Lead · ${lang.toUpperCase()}] ${subjectLeadLabel} — ${service}`;
-  const safeSubject = stripControlChars(rawSubject, false).slice(0, 140);
+  const recipientList = configuredRecipients.length ? configuredRecipients : ['contact@urunk.com'];
+  const fromEmail = normalizeSenderAddress(env.CONTACT_FROM_EMAIL) || normalizeSenderAddress();
+  const notificationAttribution = analyticsConsent ? attribution : null;
+  const subjectLeadLabel = business ? business + ' (' + name + ')' : name;
+  const safeSubject = stripControlChars(
+    '[Urunk Lead · ' + lang.toUpperCase() + '] ' + subjectLeadLabel + ' — ' + service, false
+  ).slice(0, 140);
 
   const textLines = [
-    `New website inquiry (${source})`,
-    `Language: ${lang.toUpperCase()}`,
-    `Name: ${name}`,
-    business ? `Property / Business: ${business}` : null,
-    validEmail ? `Email: ${validEmail}` : null,
-    validPhone ? `Phone / WhatsApp: ${validPhone}` : null,
-    `Requested Service / Activity: ${service}`,
-    pageUrl ? `Page Path: ${pageUrl}` : null,
-    attribution?.landing_page ? `Landing Page: ${attribution.landing_page}` : null,
-    attribution?.referrer_host ? `Referrer Host: ${attribution.referrer_host}` : null,
-    ...(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','msclkid'] as const).flatMap((key) => attribution?.[key] ? [`${key}: ${attribution[key]}`] : []),
-    `Privacy Consent: Confirmed`,
-    message ? `\nMessage:\n${message}` : null,
+    'New website inquiry (' + source + ')', 'Language: ' + lang.toUpperCase(), 'Name: ' + name,
+    business ? 'Property / Business: ' + business : null,
+    validEmail ? 'Email: ' + validEmail : null,
+    validPhone ? 'Phone / WhatsApp: ' + validPhone : null,
+    'Requested Service / Activity: ' + service,
+    pageUrl ? 'Page Path: ' + pageUrl : null,
+    notificationAttribution?.landing_page ? 'Landing Page: ' + notificationAttribution.landing_page : null,
+    notificationAttribution?.referrer_host ? 'Referrer Host: ' + notificationAttribution.referrer_host : null,
+    ...(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','msclkid','ga_client_id','first_touch_at','last_touch_at'] as const)
+      .flatMap((key) => notificationAttribution?.[key] ? [key + ': ' + notificationAttribution[key]] : []),
+    'Privacy Consent: Confirmed',
+    message ? '\nMessage:\n' + message : null,
   ].filter((line): line is string => Boolean(line));
 
   const htmlRows: Array<[string, string]> = [
-    ['Source', escapeHtml(source)],
-    ['Language', escapeHtml(lang.toUpperCase())],
-    ['Name', escapeHtml(name)],
+    ['Source', escapeHtml(source)], ['Language', escapeHtml(lang.toUpperCase())], ['Name', escapeHtml(name)],
   ];
   if (business) htmlRows.push(['Property / Business', escapeHtml(business)]);
   if (validEmail) htmlRows.push(['Email', escapeHtml(validEmail)]);
   if (validPhone) htmlRows.push(['Phone / WhatsApp', escapeHtml(validPhone)]);
   htmlRows.push(['Service / Activity', escapeHtml(service)]);
   if (pageUrl) htmlRows.push(['Page Path', escapeHtml(pageUrl)]);
-  if (attribution?.landing_page) htmlRows.push(['Landing Page', escapeHtml(attribution.landing_page)]);
-  if (attribution?.referrer_host) htmlRows.push(['Referrer Host', escapeHtml(attribution.referrer_host)]);
-  if (attribution) {
-    for (const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','msclkid'] as const) {
-      const value = attribution[key];
+  if (notificationAttribution?.landing_page) htmlRows.push(['Landing Page', escapeHtml(notificationAttribution.landing_page)]);
+  if (notificationAttribution?.referrer_host) htmlRows.push(['Referrer Host', escapeHtml(notificationAttribution.referrer_host)]);
+  if (notificationAttribution) {
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','msclkid','ga_client_id','first_touch_at','last_touch_at'] as const) {
+      const value = notificationAttribution[key];
       if (value) htmlRows.push([key, escapeHtml(value)]);
     }
   }
-
   const htmlBody = [
     '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;color:#0F2D25;line-height:1.5;">',
     '<h2 style="margin:0 0 16px 0;font-size:18px;color:#0F2D25;">New Urunk Website Lead</h2>',
     '<table style="width:100%;border-collapse:collapse;font-size:14px;">',
-    ...htmlRows.map(
-      ([label, val]) =>
-        `<tr><td style="padding:8px 12px;border:1px solid #e2e8f0;font-weight:600;background:#f8fafc;width:36%;">${label}</td><td style="padding:8px 12px;border:1px solid #e2e8f0;">${val}</td></tr>`
+    ...htmlRows.map(([label, val]) =>
+      '<tr><td style="padding:8px 12px;border:1px solid #e2e8f0;font-weight:600;background:#f8fafc;width:36%;">' +
+      label + '</td><td style="padding:8px 12px;border:1px solid #e2e8f0;">' + val + '</td></tr>'
     ),
     '</table>',
     message
-      ? `<div style="margin-top:16px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:8px;background:#ffffff;"><strong style="display:block;margin-bottom:6px;font-size:13px;">Message:</strong><div style="white-space:pre-wrap;font-size:14px;">${escapeHtml(message)}</div></div>`
+      ? '<div style="margin-top:16px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:8px;background:#ffffff;"><strong style="display:block;margin-bottom:6px;font-size:13px;">Message:</strong><div style="white-space:pre-wrap;font-size:14px;">' + escapeHtml(message) + '</div></div>'
       : '',
     '</div>',
   ].join('');
-
   const resendPayload: Record<string, unknown> = {
-    from: fromEmail,
-    to: recipientList,
-    subject: safeSubject,
-    text: textLines.join('\n'),
-    html: htmlBody,
+    from: fromEmail, to: recipientList, subject: safeSubject, text: textLines.join('\n'), html: htmlBody,
   };
-  if (validEmail) {
-    resendPayload.reply_to = validEmail;
-  }
+  if (validEmail) resendPayload.reply_to = validEmail;
 
-  const resendHeaders: Record<string, string> = {
-    Authorization: `Bearer ${resendApiKey}`,
-    'Content-Type': 'application/json',
-  };
-  if (clientIdempotencyKey) {
-    resendHeaders['Idempotency-Key'] = clientIdempotencyKey;
+  const payloadFingerprint = 'fp_' + fnv1aHex(
+    [ipHash, source, name.toLowerCase(), validEmail.toLowerCase(), validPhone, business.toLowerCase(), service.toLowerCase(), message].join('|')
+  );
+  if (inFlightSubmissions.has(payloadFingerprint)) {
+    logSafeContactEvent('warn', { status: 409, code: 'DUPLICATE_SUBMISSION', source, lang, durationMs: (options.now ?? Date.now()) - startTime });
+    return jsonResponse(409, { ok: false, code: 'DUPLICATE_SUBMISSION' }, corsHeaders);
   }
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);
   inFlightSubmissions.add(payloadFingerprint);
-
   try {
-    const providerRes = await fetchImpl(RESEND_ENDPOINT, {
-      method: 'POST',
-      headers: resendHeaders,
-      body: JSON.stringify(resendPayload),
-      signal: controller.signal,
-    });
-
-    if (!providerRes.ok) {
-      logSafeContactEvent('error', {
-        status: 502,
-        code: 'EMAIL_DELIVERY_FAILED',
-        providerStatus: providerRes.status,
-        source,
-        lang,
-        durationMs: (options.now ?? Date.now()) - startTime,
-      });
-      return jsonResponse(
-        502,
-        { ok: false, code: 'EMAIL_DELIVERY_FAILED' },
-        corsHeaders
-      );
+    const qualificationRaw = data.qualification;
+    const qualification =
+      qualificationRaw && typeof qualificationRaw === 'object' && !Array.isArray(qualificationRaw)
+        ? qualificationRaw as { website?: string; sector?: string; goal?: string; budget?: string; timeframe?: string }
+        : undefined;
+    const persisted = await persistCrmLeadAndQueue(
+      env,
+      {
+        name, email: validEmail, phone: validPhone, business, service, message, lang, source, pageUrl,
+        clientKey: clientIdempotencyKey || undefined, analyticsConsent, attribution, qualification,
+      },
+      resendPayload,
+      startTime
+    );
+    if (persisted.status === 'duplicate') {
+      logSafeContactEvent('warn', { status: 409, code: 'DUPLICATE_SUBMISSION', source, lang, durationMs: (options.now ?? Date.now()) - startTime });
+      return jsonResponse(409, { ok: false, code: 'DUPLICATE_SUBMISSION' }, corsHeaders);
     }
-
-    let providerJson: unknown = null;
-    try {
-      providerJson = await providerRes.json();
-    } catch {
-      providerJson = null;
-    }
-
-    const messageId =
-      providerJson &&
-      typeof providerJson === 'object' &&
-      typeof (providerJson as { id?: unknown }).id === 'string'
-        ? (providerJson as { id: string }).id.trim()
-        : '';
-
-    if (!messageId) {
-      logSafeContactEvent('error', {
-        status: 502,
-        code: 'INVALID_PROVIDER_RESPONSE',
-        providerStatus: providerRes.status,
-        source,
-        lang,
-        durationMs: (options.now ?? Date.now()) - startTime,
-      });
-      return jsonResponse(
-        502,
-        { ok: false, code: 'EMAIL_DELIVERY_FAILED' },
-        corsHeaders
-      );
-    }
-
     if (clientIdempotencyKey) {
       if (processedIdempotencyKeys.size >= MAX_RATE_LIMIT_KEYS) {
         const oldestKey = processedIdempotencyKeys.keys().next().value;
@@ -886,32 +804,26 @@ export async function handleContactRequest(
       }
       processedIdempotencyKeys.set(clientIdempotencyKey, startTime);
     }
-
-    logSafeContactEvent('info', {
-      status: 200,
-      code: 'DELIVERED',
-      providerStatus: providerRes.status,
-      providerMessageId: messageId.slice(0, 64),
-      source,
-      lang,
-      durationMs: (options.now ?? Date.now()) - startTime,
-    });
-    return jsonResponse(200, { ok: true }, corsHeaders);
+    const notificationTask = dispatchCrmNotification(env, persisted.id, startTime, fetchImpl)
+      .then((outcome) => {
+        if (outcome.state !== 'accepted') logSafeContactEvent('warn', {
+          status: 200, code: 'CRM_SAVED_NOTIFICATION_PENDING', source, lang, durationMs: (options.now ?? Date.now()) - startTime,
+        });
+      })
+      .catch(() => logSafeContactEvent('warn', {
+        status: 200, code: 'CRM_SAVED_NOTIFICATION_DEFERRED', source, lang, durationMs: (options.now ?? Date.now()) - startTime,
+      }));
+    if (options.waitUntil) {
+      try { options.waitUntil(notificationTask); } catch { await notificationTask; }
+    } else {
+      await notificationTask;
+    }
+    logSafeContactEvent('info', { status: 200, code: 'LEAD_SAVED', source, lang, durationMs: (options.now ?? Date.now()) - startTime });
+    return jsonResponse(200, { ok: true, code: 'LEAD_SAVED', notification: 'queued' }, corsHeaders);
   } catch {
-    logSafeContactEvent('error', {
-      status: 502,
-      code: 'EMAIL_DELIVERY_FAILED',
-      source,
-      lang,
-      durationMs: (options.now ?? Date.now()) - startTime,
-    });
-    return jsonResponse(
-      502,
-      { ok: false, code: 'EMAIL_DELIVERY_FAILED' },
-      corsHeaders
-    );
+    logSafeContactEvent('error', { status: 503, code: 'CRM_STORAGE_FAILED', source, lang, durationMs: (options.now ?? Date.now()) - startTime });
+    return jsonResponse(503, { ok: false, code: 'CRM_STORAGE_FAILED' }, corsHeaders);
   } finally {
     inFlightSubmissions.delete(payloadFingerprint);
-    clearTimeout(timeoutId);
   }
 }
