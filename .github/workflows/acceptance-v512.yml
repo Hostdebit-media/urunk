@@ -47,7 +47,7 @@ jobs:
       - name: Build candidate website
         run: npm run build
       - name: Verify native source and logical asset parity
-        run: node ops/asset-parity-v5142.mjs
+        run: node ops/asset-parity-v5142.mjs --strict
       - name: Reconstruct complete production Worker offline
         run: |
           mkdir -p .reconcile

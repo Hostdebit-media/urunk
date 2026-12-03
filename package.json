@@ -13,7 +13,7 @@
     "verify:release": "npm run verify:asset-parity && node ops/release-readiness-v513.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "assets:fonts": "node ops/restore-font-assets-v5142.mjs",
-    "verify:asset-parity": "node ops/asset-parity-v5142.mjs"
+    "verify:asset-parity": "node ops/asset-parity-v5142.mjs --strict"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
