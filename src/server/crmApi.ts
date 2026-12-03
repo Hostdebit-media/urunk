@@ -120,26 +120,53 @@ const urunkGrowthEscape = (value: unknown) =>
 const urunkGrowthB64 = (value: string) =>
   Uint8Array.from(atob(value.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(value.length/4)*4,"=")), (character) => character.charCodeAt(0));
 let urunkGrowthKeys: { expires: number; keys: Array<JsonWebKey & { kid?: string; kty?: string }> } = { expires: 0, keys: [] };
+const urunkVerifiedSessionsV491 = new WeakMap<Request, string>();
+function urunkAccessCandidatesV491(request: Request) {
+  const header = request.headers.get("Cf-Access-Jwt-Assertion");
+  if (header) return [{ token: header, source: "header" }];
+  const raw = request.headers.get("Cookie") || "";
+  if (raw.length > 64000) return [];
+  const values = [...new Set(
+    raw.split(";").map((value) => value.trim())
+      .filter((value) => value.startsWith("CF_Authorization="))
+      .map((value) => value.slice(17))
+      .filter((value) => value.length > 0 && value.length <= 16000)
+  )];
+  return values.length === 1 ? [{ token: values[0], source: "cookie" }] : [];
+}
 async function urunkGrowthAuthorized(request: Request, env: CrmRuntimeEnv): Promise<boolean> {
+  if (urunkVerifiedSessionsV491.has(request)) return true;
+  let reason = "missing_assertion", source = "none";
   try {
-    const token = request.headers.get("Cf-Access-Jwt-Assertion");
-    if (!token || token.length > 16000 || !env.URUNK_GROWTH_ACCESS_AUD || !env.URUNK_GROWTH_ACCESS_EMAIL) return false;
+    if (!env.URUNK_GROWTH_ACCESS_AUD || !env.URUNK_GROWTH_ACCESS_EMAIL) {
+      reason = "configuration";
+      return false;
+    }
+    const candidates = urunkAccessCandidatesV491(request);
+    if (!candidates.length) return false;
+    const { token } = candidates[0];
+    source = candidates[0].source;
+    reason = "malformed_assertion";
+    if (token.length > 16000) return false;
     const parts = token.split(".");
     if (parts.length !== 3 || parts.some((part) => !part || !/^[A-Za-z0-9_-]+$/.test(part))) return false;
     const decode = (part: string) => JSON.parse(new TextDecoder().decode(urunkGrowthB64(part)));
     const header = decode(parts[0]), claims = decode(parts[1]), now = Math.floor(Date.now() / 1000);
-    if (
-      header.alg !== "RS256" || typeof header.kid !== "string" || header.kid.length > 200 ||
-      claims.iss !== URUNK_GROWTH_ISSUER || !Array.isArray(claims.aud) ||
-      !claims.aud.includes(env.URUNK_GROWTH_ACCESS_AUD) ||
-      typeof claims.exp !== "number" || claims.exp <= now ||
-      typeof claims.iat !== "number" || claims.iat > now + 60 ||
-      (claims.nbf !== undefined && (typeof claims.nbf !== "number" || claims.nbf > now + 60)) ||
-      typeof claims.sub !== "string" || !claims.sub ||
-      typeof claims.email !== "string" || claims.email.toLowerCase() !== env.URUNK_GROWTH_ACCESS_EMAIL.toLowerCase()
-    ) return false;
+    reason = "invalid_algorithm";
+    if (header.alg !== "RS256" || typeof header.kid !== "string" || !header.kid || header.kid.length > 200) return false;
+    reason = "invalid_audience_or_issuer";
+    if (claims.iss !== URUNK_GROWTH_ISSUER || !Array.isArray(claims.aud) || !claims.aud.includes(env.URUNK_GROWTH_ACCESS_AUD)) return false;
+    reason = "expired_or_invalid_time";
+    if (!Number.isFinite(claims.exp) || claims.exp <= now || !Number.isFinite(claims.iat) || claims.iat > now + 60 ||
+      (claims.nbf !== undefined && (!Number.isFinite(claims.nbf) || claims.nbf > now + 60))) return false;
+    reason = "invalid_owner";
+    if (typeof claims.sub !== "string" || !claims.sub || typeof claims.email !== "string" ||
+      claims.email.toLowerCase() !== env.URUNK_GROWTH_ACCESS_EMAIL.toLowerCase()) return false;
+    reason = "signing_keys_unavailable";
     if (urunkGrowthKeys.expires < Date.now() || !urunkGrowthKeys.keys.some((key) => key.kid === header.kid)) {
-      const response = await fetch(URUNK_GROWTH_ISSUER + "/cdn-cgi/access/certs", { redirect: "error", signal: AbortSignal.timeout(5000) });
+      const response = await fetch(URUNK_GROWTH_ISSUER + "/cdn-cgi/access/certs", {
+        redirect: "error", signal: AbortSignal.timeout(5000),
+      });
       if (!response.ok) return false;
       const data = await response.json() as { keys?: Array<JsonWebKey & { kid?: string; kty?: string }> };
       if (!Array.isArray(data.keys) || data.keys.length > 30) return false;
@@ -147,9 +174,32 @@ async function urunkGrowthAuthorized(request: Request, env: CrmRuntimeEnv): Prom
     }
     const jwk = urunkGrowthKeys.keys.find((key) => key.kid === header.kid && key.kty === "RSA");
     if (!jwk) return false;
-    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    return crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, urunkGrowthB64(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
-  } catch { return false; }
+    reason = "invalid_signature";
+    const key = await crypto.subtle.importKey(
+      "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
+    );
+    const valid = await crypto.subtle.verify(
+      "RSASSA-PKCS1-v1_5", key, urunkGrowthB64(parts[2]),
+      new TextEncoder().encode(parts[0] + "." + parts[1])
+    );
+    if (!valid) return false;
+    urunkVerifiedSessionsV491.set(request, token);
+    reason = "ok";
+    return true;
+  } catch {
+    return false;
+  } finally {
+    if (reason !== "ok") console.warn(JSON.stringify({ code: "URUNK_AUTH_DENIED_V491", reason, source }));
+  }
+}
+function urunkAccessRecoveryV491(request: Request): Response {
+  if (!["GET", "HEAD"].includes(request.method)) {
+    return urunkGrowthResponse("Authentication required", 403, "text/plain; charset=utf-8", request.method);
+  }
+  const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Connexion requise | URUNK</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#faf9f6;color:#0f2d25;margin:0;padding:24px}main{max-width:560px;margin:12vh auto;background:white;border:1px solid #dad4c8;border-radius:16px;padding:32px}h1{line-height:1.2}a{color:#895a13}a.primary{display:inline-block;background:#0f2d25;color:white;padding:12px 20px;border-radius:8px;text-decoration:none}</style></head><body><main><strong>URUNK · Espace privé</strong><h1>Connexion requise</h1><p>La session Cloudflare Access n’a pas pu être vérifiée. Aucune donnée privée n’a été chargée.</p><p><a class="primary" href="/cdn-cgi/access/logout">Réinitialiser la connexion</a></p><p><a href="/private/growth">Retour au tableau de bord</a> · <a href="/">Site public</a></p><p>Si le problème persiste après connexion, contactez l’administrateur.</p></main></body></html>';
+  const response = urunkGrowthResponse(html, 403, "text/html; charset=utf-8", request.method);
+  response.headers.set("X-Urunk-Auth-Release", "v4.9.1");
+  return response;
 }
 function urunkGrowthResponse(body: BodyInit | null, status = 200, type = "text/html; charset=utf-8", method = "GET"): Response {
   return new Response(method === "HEAD" ? null : body, {
@@ -394,7 +444,7 @@ const URUNK_QUAL_BUDGET={under_4000:5,from_4000:15,from_8000:20};
 const URUNK_QUAL_TIME={within_30:15,within_90:10,later:5,research:0};
 const URUNK_QUAL_BUDGET_LABEL={"":"Non communiqué",under_4000:"Moins de 4 000 MAD/mois",from_4000:"4 000–7 999 MAD/mois",from_8000:"8 000 MAD/mois et plus"};
 const URUNK_QUAL_TIME_LABEL={"":"Non communiqué",within_30:"Dans les 30 jours",within_90:"Dans 31–90 jours",later:"Au-delà de 90 jours",research:"Exploration"};
-function urunkQualificationFieldsV504(input={}){
+function urunkQualificationFieldsV504(input: Record<string, unknown> = {}){
  const choice=(v,allowed)=>typeof v==="string"&&allowed.includes(v)?v:"";
  return {website:urunkAuditWebsite(input.website)||"",sector:choice(input.sector,URUNK_AUDIT_SECTORS),goal:choice(input.goal,URUNK_AUDIT_GOALS),budget:choice(input.budget,Object.keys(URUNK_QUAL_BUDGET)),timeframe:choice(input.timeframe,Object.keys(URUNK_QUAL_TIME))};
 }
