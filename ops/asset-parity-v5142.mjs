@@ -89,13 +89,17 @@ const fontLicenseFiles=(fontManifest.licenses||[]).map(item=>item.f+'-OFL.txt');
 const missingFontLicenses=fontLicenseFiles.filter(name=>!fs.existsSync(path.join(dist,'assets/urunk-fonts-v45',name)));
 
 const sourceBlob=sourceText.map(item=>item.text).join('\n');
+const buildTextFiles=distFiles.filter(file=>/\.(?:html|js|css|json)$/.test(file));
+const buildBlob=buildTextFiles.map(file=>fs.readFileSync(file,'utf8')).join('\n');
+const normalizeHtml=value=>value.replace(/&amp;/g,'&').replace(/&apos;|&#39;|&#x27;/gi,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+const sourceAndBuildBlob=normalizeHtml(sourceBlob+'\n'+buildBlob);
 const staleSourcePatches=[];
 const migratedSourcePatches=[];
 const unmatchedSourcePatches=[];
 for(let index=0;index<patchPairs.length;index++){
   const pair=patchPairs[index];
-  const oldPresent=sourceBlob.includes(pair.old);
-  const newPresent=sourceBlob.includes(pair.newer);
+  const oldPresent=sourceAndBuildBlob.includes(normalizeHtml(pair.old));
+  const newPresent=sourceAndBuildBlob.includes(normalizeHtml(pair.newer));
   if(oldPresent)staleSourcePatches.push({index,kind:pair.kind,field:pair.field,old:pair.old.slice(0,180)});
   else if(newPresent)migratedSourcePatches.push(index);
   else unmatchedSourcePatches.push({index,kind:pair.kind,field:pair.field});
