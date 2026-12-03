@@ -37,8 +37,10 @@ assert.ok(fs.existsSync(dist),'Build dist/ before running asset parity');
 const distFiles=walk(dist);
 const relativeFiles=distFiles.map(file=>path.relative(dist,file).split(path.sep).join('/'));
 const assetFiles=relativeFiles.filter(file=>file.startsWith('assets/'));
-const sourceFiles=walk(path.join(root,'src')).filter(file=>/\.(?:ts|tsx|js|jsx|css|html)$/.test(file));
-sourceFiles.push(path.join(root,'index.html'),path.join(root,'worker.ts'),path.join(root,'prerender.ts'),path.join(root,'generate-sitemaps.ts'),path.join(root,'public/404.html'));
+const sourceTextExtensions=/\.(?:ts|tsx|js|jsx|css|html|txt|md|json|xml|csv|jsonc)$/.test.bind(/\.(?:ts|tsx|js|jsx|css|html|txt|md|json|xml|csv|jsonc)$/);
+const sourceFiles=[...walk(path.join(root,'src')),...walk(path.join(root,'public'))]
+  .filter(file=>sourceTextExtensions(file));
+sourceFiles.push(path.join(root,'index.html'),path.join(root,'worker.ts'),path.join(root,'prerender.ts'),path.join(root,'generate-sitemaps.ts'));
 const sourceText=sourceFiles.map(file=>({path:path.relative(root,file).split(path.sep).join('/'),text:fs.readFileSync(file,'utf8')}));
 
 const missingSourceModules=sourceMap.sourceModules.filter(file=>!fs.existsSync(path.join(root,file)));
