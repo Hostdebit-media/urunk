@@ -38,7 +38,7 @@ const distFiles=walk(dist);
 const relativeFiles=distFiles.map(file=>path.relative(dist,file).split(path.sep).join('/'));
 const assetFiles=relativeFiles.filter(file=>file.startsWith('assets/'));
 const sourceFiles=walk(path.join(root,'src')).filter(file=>/\.(?:ts|tsx|js|jsx|css|html)$/.test(file));
-sourceFiles.push(path.join(root,'index.html'),path.join(root,'worker.ts'));
+sourceFiles.push(path.join(root,'index.html'),path.join(root,'worker.ts'),path.join(root,'prerender.ts'),path.join(root,'generate-sitemaps.ts'),path.join(root,'public/404.html'));
 const sourceText=sourceFiles.map(file=>({path:path.relative(root,file).split(path.sep).join('/'),text:fs.readFileSync(file,'utf8')}));
 
 const missingSourceModules=sourceMap.sourceModules.filter(file=>!fs.existsSync(path.join(root,file)));

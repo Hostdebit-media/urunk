@@ -1,7 +1,10 @@
 {
   "version": "5.1.4.2",
   "sourceModules": [
+    "generate-sitemaps.ts",
     "index.html",
+    "prerender.ts",
+    "public/404.html",
     "src/App.tsx",
     "src/components/CookieConsent.tsx",
     "src/components/Home/BottomFormSection.tsx",
