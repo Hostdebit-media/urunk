@@ -89,11 +89,13 @@ const externalFontReferences=/fonts\.gstatic\.com|fonts\.googleapis\.com/.test(l
 const fontLicenseFiles=(fontManifest.licenses||[]).map(item=>item.f+'-OFL.txt');
 const missingFontLicenses=fontLicenseFiles.filter(name=>!fs.existsSync(path.join(dist,'assets/urunk-fonts-v45',name)));
 
-const sourceBlob=sourceText.map(item=>item.text).join('\n');
-const buildTextFiles=distFiles.filter(file=>/\.(?:html|js|css|json)$/.test(file));
-const buildBlob=buildTextFiles.map(file=>fs.readFileSync(file,'utf8')).join('\n');
 const normalizeHtml=value=>value.replace(/&amp;/g,'&').replace(/&apos;|&#39;|&#x27;/gi,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
-const sourceAndBuildBlob=normalizeHtml(sourceBlob+'\n'+buildBlob);
+const normalizedSourceText=sourceText.map(item=>({...item,normalized:normalizeHtml(item.text)}));
+const sourceBlob=normalizedSourceText.map(item=>item.normalized).join('\n');
+const buildTextFiles=distFiles.filter(file=>/\.(?:html|js|css|json)$/.test(file));
+const buildTextItems=buildTextFiles.map(file=>({path:file,text:normalizeHtml(fs.readFileSync(file,'utf8'))}));
+const buildBlob=buildTextItems.map(item=>item.text).join('\n');
+const sourceAndBuildBlob=sourceBlob+'\n'+buildBlob;
 const staleSourcePatches=[];
 const migratedSourcePatches=[];
 const unmatchedSourcePatches=[];
@@ -101,8 +103,8 @@ for(let index=0;index<patchPairs.length;index++){
   const pair=patchPairs[index];
   const oldNeedle=normalizeHtml(pair.old);
   const newNeedle=normalizeHtml(pair.newer);
-  const oldSourceFiles=sourceText.filter(file=>normalizeHtml(file.text).includes(oldNeedle)).map(file=>file.path);
-  const oldBuildFiles=buildTextFiles.filter(file=>normalizeHtml(fs.readFileSync(file,'utf8')).includes(oldNeedle)).map(file=>path.relative(dist,file).split(path.sep).join('/'));
+  const oldSourceFiles=normalizedSourceText.filter(file=>file.normalized.includes(oldNeedle)).map(file=>file.path);
+  const oldBuildFiles=buildTextItems.filter(file=>file.text.includes(oldNeedle)).map(file=>path.relative(dist,file.path).split(path.sep).join('/'));
   const oldPresent=oldSourceFiles.length>0||oldBuildFiles.length>0;
   const newPresent=sourceAndBuildBlob.includes(newNeedle);
   if(oldPresent)staleSourcePatches.push({index,kind:pair.kind,field:pair.field,old:pair.old.slice(0,180),sourceFiles:oldSourceFiles,buildFiles:oldBuildFiles});
