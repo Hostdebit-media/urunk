@@ -65,7 +65,7 @@ export default function HomeFR() {
               Depuis notre bureau de Casablanca, nous créons des sites rapides reliés à votre moteur de réservation, améliorons votre classement sur Google Maps et lançons vos annonces de recherche pour vous aider à recevoir plus de réservations directes ou de demandes de devis.
             </p>
             <p className="text-base text-primary/75 leading-relaxed max-w-[65ch] mb-8">
-              Un site complet est livré en 4 à 6 semaines dès 12 000 MAD, et chaque suivi mensuel reste résiliable avec 15 jours de préavis.
+              Création de site dès 12 000 MAD, avec un délai indicatif de 4 à 6 semaines selon le périmètre. Le devis précise les livrables, les accès, les frais tiers et les conditions du suivi mensuel.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 mb-6" id="hero-actions-fr">

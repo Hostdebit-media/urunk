@@ -65,7 +65,7 @@ export default function Home() {
               From our office in Casablanca, we build fast websites connected to your booking engine, improve your local Google Maps rankings, and run search ads so you receive more direct bookings and quote inquiries.
             </p>
             <p className="text-base text-primary/75 leading-relaxed max-w-[65ch] mb-8">
-              Complete websites launch in 4 to 6 weeks starting at 12,000 MAD, and monthly services can be canceled anytime with 15 days notice.
+              Websites start at 12,000 MAD, with an indicative 4–6 week timeline depending on scope. Your proposal specifies deliverables, access requirements, third-party costs and monthly service terms.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 mb-6" id="hero-actions">
