@@ -90,17 +90,17 @@ export async function persistCrmLeadAndQueue(
     nativeCrmChoice(qualification.goal, CRM_AUDIT_GOALS), nativeCrmChoice(qualification.budget, CRM_QUAL_BUDGETS),
     nativeCrmChoice(qualification.timeframe, CRM_QUAL_TIMEFRAMES),
   ];
-  const leadSql = \`INSERT INTO crm_leads (
-    id, request_key, fingerprint, created_at, updated_at, name, email, phone,
-    business, service, message, lang, source, page_path, privacy_accepted_at,
-    analytics_consent, landing_page, referrer_host, utm_source, utm_medium,
-    utm_campaign, utm_term, utm_content, utm_id, gclid, gbraid, wbraid,
-    msclkid, ga_client_id, first_touch_at, last_touch_at, qualification_website,
-    qualification_sector, qualification_goal, qualification_budget, qualification_timeframe
-  ) VALUES (\${values.map(() => "?").join(",")}) ON CONFLICT DO NOTHING\`;
-  const queueSql = \`INSERT INTO crm_notification_queue
-    (lead_id, payload, idempotency_key, created_at, next_attempt_at)
-    SELECT id, ?, ?, ?, ? FROM crm_leads WHERE id = ? AND created_at = ?\`;
+  const leadSql = "INSERT INTO crm_leads (" +
+    "id, request_key, fingerprint, created_at, updated_at, name, email, phone, " +
+    "business, service, message, lang, source, page_path, privacy_accepted_at, " +
+    "analytics_consent, landing_page, referrer_host, utm_source, utm_medium, " +
+    "utm_campaign, utm_term, utm_content, utm_id, gclid, gbraid, wbraid, " +
+    "msclkid, ga_client_id, first_touch_at, last_touch_at, qualification_website, " +
+    "qualification_sector, qualification_goal, qualification_budget, qualification_timeframe" +
+    ") VALUES (" + values.map(() => "?").join(",") + ") ON CONFLICT DO NOTHING";
+  const queueSql = "INSERT INTO crm_notification_queue " +
+    "(lead_id, payload, idempotency_key, created_at, next_attempt_at) " +
+    "SELECT id, ?, ?, ?, ? FROM crm_leads WHERE id = ? AND created_at = ?";
   const results = await db.batch([
     db.prepare(leadSql).bind(...values),
     db.prepare(queueSql).bind(serializedPayload, "urunk-crm-" + id, created, created, id, created),
