@@ -281,7 +281,7 @@ const staticPages: PageMetadata[] = [
     path: '/services/ai-seo-optimization',
     lang: 'fr',
     title: 'Optimisation SEO & Visibilité IA (GEO / AEO) | Urunk',
-    description: 'Améliorez votre présence sur Google et les réponses IA (AI Overviews, ChatGPT, Perplexity) grâce au contenu structuré et au balisage Schema.org.'
+    description: 'Audit de visibilité IA, contenu vérifiable, suivi des mentions et citations, optimisation technique et éditoriale. Aucun placement garanti.'
   },
   {
     path: '/services/wordpress-seo',
@@ -391,7 +391,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/about',
     lang: 'en',
     title: 'About Urunk: Boutique Hotel Marketing Agency | Urunk',
-    description: 'Tired of slow agencies? Meet the developers and search strategists engineering high-speed direct booking systems for luxury riads.'
+    description: 'Discover Urunk's approach to website development, search visibility and acquisition measurement for hotels, riads and businesses in Morocco.'
   },
   {
     path: '/en/pricing',
@@ -415,7 +415,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/blog',
     lang: 'en',
     title: 'Hotel Marketing Blog: Direct Booking Guides | Urunk',
-    description: 'Want to grow your guest list for free? Read expert actionable strategies on SEO, website optimization, and Google Maps rankings for hotels.'
+    description: 'Practical guides for hotels and riads in Morocco: direct booking costs, website performance, local SEO and acquisition measurement.'
   },
   {
     path: '/en/faq',
@@ -475,7 +475,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/seo-agency-morocco',
     lang: 'en',
     title: 'SEO Agency Morocco: Organic & Local Search | Urunk',
-    description: 'Tired of losing organic traffic to OTAs? Our SEO agency in Morocco builds sustainable organic and Google Maps visibility for hotels and SMEs.'
+    description: 'Technical SEO audits, bilingual content and qualified lead tracking for Moroccan businesses. Explore Urunk's deliverables and process.'
   },
   {
     path: '/en/services/google-ads',
@@ -505,7 +505,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/services/ai-seo-optimization',
     lang: 'en',
     title: 'AI SEO & Answer Engine Optimization Morocco | Urunk',
-    description: 'Improve visibility across Google Search, AI Overviews, ChatGPT, and Perplexity with structured semantic content and Schema.org markup.'
+    description: 'AI visibility audits, verifiable content, mention and citation tracking, and technical SEO. No guaranteed AI placement.'
   },
   {
     path: '/en/services/wordpress-seo',
@@ -911,8 +911,8 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
         </p>
         <p style="font-size: 1rem; line-height: 1.6; color: #4a5568; max-width: 680px; margin: 0 0 1.5rem 0;">
           ${isFR
-            ? "Un site complet est livré en 4 à 6 semaines dès 12 000 MAD, et chaque suivi mensuel reste résiliable avec 15 jours de préavis."
-            : "Complete websites launch in 4 to 6 weeks starting at 12,000 MAD, and monthly services can be canceled anytime with 15 days notice."}
+            ? "Création de site dès 12 000 MAD, avec un délai indicatif de 4 à 6 semaines selon le périmètre. Le devis précise les livrables, les accès, les frais tiers et les conditions du suivi mensuel."
+            : "Websites start at 12,000 MAD, with an indicative 4–6 week timeline depending on scope. Your proposal specifies deliverables, access requirements, third-party costs and monthly service terms."}
         </p>
         <div>
           <a href="${isFR ? '/contact' : '/en/contact'}" style="background: #9E3018; color: white; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
@@ -1120,7 +1120,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
             Pourquoi choisir une agence Google Ads spécialisée au Maroc plutôt qu'une gestion générique ?
           </h2>
           <p style="margin-bottom: 1rem; color: #4a5568; line-height: 1.7;">
-            Sur le marché marocain, plus de 60 % des budgets investis sans méthodologie rigoureuse sur Google Ads s'évaporent sur des requêtes trop larges, des clics informationnels sans intention d'achat ou le Réseau des partenaires de recherche activé par défaut. Une campagne lancée en mode automatique (« Smart Campaign ») mélange les internautes cherchant un emploi, un stage, un tutoriel gratuit et vos véritables acheteurs prêts à signer un devis ou payer une commande.
+            Une campagne Google Ads peut dépenser sur des requêtes peu pertinentes si le ciblage et la mesure des conversions ne sont pas maîtrisés. Nous examinons les termes de recherche, mots-clés négatifs, zones, langues et objectifs de conversion pour identifier les dépenses évitables. Le montant du gaspillage est mesuré dans votre compte, pas estimé à partir d'un pourcentage générique.
           </p>
           <p style="margin-bottom: 1.5rem; color: #4a5568; line-height: 1.7;">
             Collaborer avec une <strong>agence SEA au Maroc</strong> maîtrisant les réalités locales change radicalement l'équation financière : arbitrage du coût par clic (CPC) par ville et par langue, suivi précis des conversions hybrides propres aux habitudes marocaines (formulaires de devis, appels téléphoniques mobiles, conversations WhatsApp Business, paiements carte CMI, commandes e-commerce confirmées et moteurs PMS hôteliers), et transparence comptable totale puisque vous réglez Google directement sur votre propre compte publicitaire.
@@ -1263,7 +1263,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
                   <td style="padding: 0.75rem 1rem;">Marrakech, Agadir, Essaouira, Fès</td>
                   <td style="padding: 0.75rem 1rem;">4,00 – 11,50 MAD</td>
                   <td style="padding: 0.75rem 1rem;">5 000 – 15 000 MAD / mois</td>
-                  <td style="padding: 0.75rem 1rem;">Réservations directes PMS (ROAS 5x–9x)</td>
+                  <td style="padding: 0.75rem 1rem;">Réservations directes attribuables et ROAS observé</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #e2e8f0;">
                   <td style="padding: 0.75rem 1rem; font-weight: bold;">E-commerce &amp; Marques D2C</td>
@@ -1801,8 +1801,8 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
           </h1>
           <p style="font-size: 1.15rem; color: #4a5568; line-height: 1.65; max-width: 800px; margin: 0 auto;">
             ${isFR
-              ? "Découvrez comment Urunk conçoit des écosystèmes d'acquisition directe sans commission pour les riads de Marrakech, les opérateurs touristiques nationaux et les entreprises de services à Casablanca."
-              : "Explore how Urunk architects commission-free direct booking ecosystems and high-intent B2B lead pipelines for boutique Marrakech riads, Moroccan tour operators, and Casablanca service brands."}
+              ? "Explorez des exemples de stratégies d'acquisition pour les riads, opérateurs touristiques et entreprises B2B au Maroc : enjeux, actions, indicateurs et limites."
+              : "Explore illustrative acquisition strategies for Moroccan riads, tour operators and B2B businesses, with challenges, proposed actions, measurement criteria and limitations."}
           </p>
         </header>
 
@@ -2205,7 +2205,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
                 },
                 {
                   q: "Quels moteurs de réservation (PMS) et moyens de paiement intégrez-vous dans le forfait ?",
-                  a: "L'intégration technique de votre moteur de réservation existant (Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy, Guesty) est incluse dès le forfait à 12 000 MAD. Les abonnements logiciels PMS et les frais de passerelle monétique (CMI ou Payzone en dirhams marocains, ou Stripe pour les sociétés éligibles) restent facturés directement par ces éditeurs sans marge ni commission d'Urunk."
+                  a: "Le forfait à partir de 12 000 MAD inclut le raccordement standard convenu si le moteur le permet. Avant devis, nous vérifions votre formule PMS, les API ou widgets disponibles, l'éligibilité monétique et les tests nécessaires. Les intégrations spécifiques font l'objet d'un chiffrage séparé. Les abonnements PMS et frais de paiement sont facturés par leurs fournisseurs."
                 },
                 {
                   q: "À qui appartiennent le site internet, le nom de domaine et les contenus après livraison ?",
@@ -2217,7 +2217,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
                 },
                 {
                   q: "En combien de réservations directes un forfait à 12 000 MAD est-il rentabilisé ?",
-                  a: "À titre d'exemple illustratif (non garanti, variable selon votre tarif moyen et votre taux d'occupation), pour un hôtel ou riad facturant 1 500 MAD la nuitée et économisant 20 % de commission OTA (soit 300 MAD par nuitée), 40 nuitées transférées en réservation directe sur votre site officiel compensent l'investissement initial de 12 000 MAD."
+                  a: "Exemple d'économie brute : à 1 500 MAD la nuitée et avec une commission OTA supposée de 20 %, 40 nuitées transférées évitent 12 000 MAD de commissions. Pour calculer l'amortissement réel, déduisez les frais de paiement, logiciel, publicité, maintenance et autres coûts supplémentaires du canal direct."
                 }
               ]
             : [
@@ -2227,7 +2227,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
                 },
                 {
                   q: "Is a one-time website build (from 12,000 MAD) better value than a monthly SaaS website builder?",
-                  a: "Rented SaaS website builders appear inexpensive upfront, but you never own the theme or source code—switching PMS providers two years later forces you to rebuild your website from scratch and risk your organic rankings. A one-time 12,000 MAD build is typically recouped after saving 15%–25% OTA commissions on a modest number of direct bookings, while leaving your property in permanent control of its domain and SEO equity."
+                  a: "Compare the actual 36-month cost of each option, including subscriptions, hosting, integration, maintenance and payment fees. SaaS portability depends on its contract and export features. A custom build starts at 12,000 MAD; payback depends on incremental direct bookings and their net acquisition cost."
                 },
                 {
                   q: "How long does it take to build and launch a hotel website?",
@@ -2235,7 +2235,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
                 },
                 {
                   q: "Which booking engines (PMS) and Moroccan payment gateways are supported?",
-                  a: "Technical integration with major PMS and Channel Manager platforms—including Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy, and Guesty—is included starting from our 12,000 MAD package. Third-party PMS subscriptions and payment gateway fees (CMI or Payzone in MAD, or Stripe for eligible entities) are billed directly by those providers with zero markup from Urunk."
+                  a: "The 12,000 MAD starting package includes the agreed standard booking-engine connection where supported. Before quoting, we check your PMS plan, available API or widget, payment-provider eligibility and testing requirements. Custom integrations are scoped separately. PMS subscriptions and payment fees are billed by the providers."
                 },
                 {
                   q: "Who owns the website, domain, and source code after completion?",
@@ -2247,7 +2247,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
                 },
                 {
                   q: "How many direct room nights pay back a 12,000 MAD website build?",
-                  a: "As an illustrative example (not a guaranteed outcome, since results depend on ADR and occupancy), if your property averages 1,500 MAD per night and saves a 20% OTA commission (300 MAD per room night), shifting 40 room nights onto your official website recovers the 12,000 MAD build cost."
+                  a: "Illustrative gross-savings example: at 1,500 MAD per night and an assumed 20% OTA commission, 40 shifted room nights avoid 12,000 MAD in gross commissions. Actual payback requires subtracting payment fees, software, media, maintenance and other incremental direct-channel costs."
                 }
               ]
           ).map(f => `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:1rem 1.25rem;margin-bottom:0.75rem;"><h3 style="color:#0F2D25;font-size:1.05rem;margin:0 0 0.4rem 0;">${escapeHtml(f.q)}</h3><p style="margin:0;color:#4a5568;line-height:1.65;">${escapeHtml(f.a)}</p></div>`).join('\n          ')}
@@ -2303,7 +2303,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
           <section style="margin-bottom: 2.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
             <h2 style="color: #0F2D25; font-size: 1.8rem; margin-top: 0; margin-bottom: 1rem; font-family: Georgia, serif;">${isFR ? 'Principes Opérationnels de Croissance Directe' : 'Hospitality & B2B Growth Operating Principles'}</h2>
             <p style="color: #4a5568; line-height: 1.7; margin-bottom: 1rem;">
-              ${isFR ? 'Chaque projet géré par Urunk repose sur une structure contractuelle transparente et des normes d\'ingénierie strictes pour garantir un retour sur investissement mesurable :' : 'Every client engagement managed by Urunk operates under rigorous engineering benchmarks and clear contractual commitments:'}
+              ${isFR ? 'Chaque projet géré par Urunk repose sur une structure contractuelle transparente et des normes d\'ingénierie strictes pour garantir un retour sur investissement mesurable :' : 'Each engagement starts with an agreed scope: objectives, deliverables, access, responsibilities and reporting metrics. Outcomes depend on available data, market conditions and approved actions.'}
             </p>
             <ul style="padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; color: #4a5568; line-height: 1.65; margin-bottom: 0;">
               <li><strong>${isFR ? 'Site Web Sur-Mesure (12 000 MAD / ≈ 1 100 €)' : 'Custom Direct Booking Website (12,000 MAD / ≈ €1,100)'}</strong> — ${isFR ? 'Livré clé en main sous 4 à 6 semaines, vitesse mobile optimale, raccordement PMS (Cloudbeds, Mews, SiteMinder) et 0 % de commission d\'intermédiaire.' : 'Engineered for sub-second mobile performance, integrated directly with Cloudbeds, Mews, or SiteMinder, and delivered turnkey in 4–6 weeks with zero commission fees.'}</li>
@@ -2398,8 +2398,8 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
               </h2>
               <p style="color: #4a5568; line-height: 1.75; margin-bottom: 1rem;">
                 ${isFR
-                  ? "Un riad ou hôtel-boutique de 12 chambres affichant un tarif moyen de 1 600 MAD par nuitée et un taux d'occupation de 70 % génère plus de 4,9 millions MAD de chiffre d'affaires annuel. Si 65 % de ces nuitées proviennent de Booking.com ou Expedia à 20 % de commission moyenne, l'établissement reverse plus de 630 000 MAD par an aux plateformes tierces. En transférant progressivement une part de ce volume vers votre propre moteur de réservation directe grâce à un site rapide (12 000 MAD une seule fois) et un pilotage SEO/Ads mensuel (4 000 MAD/mois), l'économie de commissions dépasse rapidement l'investissement initial."
-                  : "Consider a 12-room Marrakech riad or boutique hotel averaging 1,600 MAD per night at 70% occupancy—generating roughly 4.9 million MAD in annual room revenue. When 65% of those nights come through Booking.com or Expedia at a 20% blended commission, the property loses over 630,000 MAD every single year in intermediary fees. Shifting a share of that volume onto your own commission-free booking engine via a one-time 12,000 MAD website and a 4,000 MAD/month search acquisition retainer compounds net margin year-round."}
+                  ? "Simulation illustrative, non issue d'un client : 12 chambres × 365 jours × 70 % d'occupation × 1 600 MAD = 4 905 600 MAD de recettes chambres. Avec 65 % des recettes via OTA et une commission hypothétique de 20 %, les commissions atteignent 637 728 MAD. Transférer 10 % de ces recettes OTA vers le canal direct économiserait environ 63 773 MAD avant frais de paiement, logiciel, publicité et gestion. Comparez ce montant au coût total réel, sans supposer une hausse du taux d'occupation."
+                  : "Illustrative scenario, not a client result: 12 rooms × 365 days × 70% occupancy × 1,600 MAD = 4,905,600 MAD room revenue. With 65% of revenue through OTAs and an assumed 20% commission, fees total 637,728 MAD. Moving 10% of that OTA revenue to direct channels would save about 63,773 MAD before payment, software, media and management costs. Compare the saving with actual total cost; do not assume occupancy increases."}
               </p>
               <p style="color: #4a5568; line-height: 1.75; margin: 0;">
                 ${isFR
@@ -3866,7 +3866,7 @@ function prerender() {
               },
               {
                 q: "Quels moteurs de réservation (PMS) et moyens de paiement intégrez-vous dans le forfait ?",
-                a: "L'intégration technique de votre moteur de réservation existant (Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy, Guesty) est incluse dès le forfait à 12 000 MAD. Les abonnements logiciels PMS et les frais de passerelle monétique (CMI ou Payzone en dirhams marocains, ou Stripe pour les sociétés éligibles) restent facturés directement par ces éditeurs sans marge ni commission d'Urunk."
+                a: "Le forfait à partir de 12 000 MAD inclut le raccordement standard convenu si le moteur le permet. Avant devis, nous vérifions votre formule PMS, les API ou widgets disponibles, l'éligibilité monétique et les tests nécessaires. Les intégrations spécifiques font l'objet d'un chiffrage séparé. Les abonnements PMS et frais de paiement sont facturés par leurs fournisseurs."
               },
               {
                 q: "À qui appartiennent le site internet, le nom de domaine et les contenus après livraison ?",
@@ -3878,7 +3878,7 @@ function prerender() {
               },
               {
                 q: "En combien de réservations directes un forfait à 12 000 MAD est-il rentabilisé ?",
-                a: "À titre d'exemple illustratif (non garanti, variable selon votre tarif moyen et votre taux d'occupation), pour un hôtel ou riad facturant 1 500 MAD la nuitée et économisant 20 % de commission OTA (soit 300 MAD par nuitée), 40 nuitées transférées en réservation directe sur votre site officiel compensent l'investissement initial de 12 000 MAD."
+                a: "Exemple d'économie brute : à 1 500 MAD la nuitée et avec une commission OTA supposée de 20 %, 40 nuitées transférées évitent 12 000 MAD de commissions. Pour calculer l'amortissement réel, déduisez les frais de paiement, logiciel, publicité, maintenance et autres coûts supplémentaires du canal direct."
               }
             ]
           : [
@@ -3888,7 +3888,7 @@ function prerender() {
               },
               {
                 q: "Is a one-time website build (from 12,000 MAD) better value than a monthly SaaS website builder?",
-                a: "Rented SaaS website builders appear inexpensive upfront, but you never own the theme or source code—switching PMS providers two years later forces you to rebuild your website from scratch and risk your organic rankings. A one-time 12,000 MAD build is typically recouped after saving 15%–25% OTA commissions on a modest number of direct bookings, while leaving your property in permanent control of its domain and SEO equity."
+                a: "Compare the actual 36-month cost of each option, including subscriptions, hosting, integration, maintenance and payment fees. SaaS portability depends on its contract and export features. A custom build starts at 12,000 MAD; payback depends on incremental direct bookings and their net acquisition cost."
               },
               {
                 q: "How long does it take to build and launch a hotel website?",
@@ -3896,7 +3896,7 @@ function prerender() {
               },
               {
                 q: "Which booking engines (PMS) and Moroccan payment gateways are supported?",
-                a: "Technical integration with major PMS and Channel Manager platforms—including Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy, and Guesty—is included starting from our 12,000 MAD package. Third-party PMS subscriptions and payment gateway fees (CMI or Payzone in MAD, or Stripe for eligible entities) are billed directly by those providers with zero markup from Urunk."
+                a: "The 12,000 MAD starting package includes the agreed standard booking-engine connection where supported. Before quoting, we check your PMS plan, available API or widget, payment-provider eligibility and testing requirements. Custom integrations are scoped separately. PMS subscriptions and payment fees are billed by the providers."
               },
               {
                 q: "Who owns the website, domain, and source code after completion?",
@@ -3908,7 +3908,7 @@ function prerender() {
               },
               {
                 q: "How many direct room nights pay back a 12,000 MAD website build?",
-                a: "As an illustrative example (not a guaranteed outcome, since results depend on ADR and occupancy), if your property averages 1,500 MAD per night and saves a 20% OTA commission (300 MAD per room night), shifting 40 room nights onto your official website recovers the 12,000 MAD build cost."
+                a: "Illustrative gross-savings example: at 1,500 MAD per night and an assumed 20% OTA commission, 40 shifted room nights avoid 12,000 MAD in gross commissions. Actual payback requires subtracting payment fees, software, media, maintenance and other incremental direct-channel costs."
               }
             ];
         schemas.push({
