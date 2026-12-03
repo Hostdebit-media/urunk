@@ -391,7 +391,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/about',
     lang: 'en',
     title: 'About Urunk: Boutique Hotel Marketing Agency | Urunk',
-    description: 'Discover Urunk's approach to website development, search visibility and acquisition measurement for hotels, riads and businesses in Morocco.'
+    description: 'Discover Urunk\'s approach to website development, search visibility and acquisition measurement for hotels, riads and businesses in Morocco.'
   },
   {
     path: '/en/pricing',
@@ -475,7 +475,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/seo-agency-morocco',
     lang: 'en',
     title: 'SEO Agency Morocco: Organic & Local Search | Urunk',
-    description: 'Technical SEO audits, bilingual content and qualified lead tracking for Moroccan businesses. Explore Urunk's deliverables and process.'
+    description: 'Technical SEO audits, bilingual content and qualified lead tracking for Moroccan businesses. Explore Urunk\'s deliverables and process.'
   },
   {
     path: '/en/services/google-ads',
@@ -2693,7 +2693,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
             <p style="color: #4a5568; margin-bottom: 1rem; line-height: 1.65;">
               ${isFR
                 ? "Accédez aux informations essentielles concernant la mission d'Urunk, nos tarifs fixes sans commission, nos réalisations clients, notre foire aux questions et nos engagements légaux conformes à la loi marocaine 09-08."
-                : "Access essential pages detailing Urunk's mission, transparent fixed-fee pricing, client strategy frameworks, frequently asked questions, and legal compliance under Moroccan Law 09-08 and GDPR."}
+                : "Access essential pages detailing Urunk\'s mission, transparent fixed-fee pricing, client strategy frameworks, frequently asked questions, and legal compliance under Moroccan Law 09-08 and GDPR."}
             </p>
             <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; list-style: none; padding: 0;">
               ${corePagesList.map(c => `<li style="padding: 0.85rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;"><a href="${c.url}" style="color: #0F2D25; text-decoration: none; font-weight: bold;">${escapeHtml(c.name)}</a><p style="margin: 0.35rem 0 0 0; font-size: 0.88rem; color: #4a5568; line-height: 1.5;">${escapeHtml(c.desc)}</p></li>`).join('')}
