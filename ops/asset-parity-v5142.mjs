@@ -100,7 +100,7 @@ for(let index=0;index<patchPairs.length;index++){
   else unmatchedSourcePatches.push({index,kind:pair.kind,field:pair.field});
 }
 const retiredImportReferences=sourceMap.retiredModules.flatMap(item=>{
-  const matcher=new RegExp('import\\s+[^;]*\\b'+item.identifier+'\\b[^;]*\\sfrom\\s*[\\'\"][^\\'\"]+[\\'\"]','m');
+  const matcher=new RegExp("import[^;]*\\b"+item.identifier+"\\b[^;]*from\\s*[\"'][^\"']+[\"']","m");
   return sourceText.filter(file=>matcher.test(file.text)).map(file=>({identifier:item.identifier,path:file.path}));
 });
 const workerText=fs.readFileSync(path.join(root,'worker.ts'),'utf8');
