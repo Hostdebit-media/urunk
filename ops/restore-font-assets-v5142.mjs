@@ -25,7 +25,7 @@ for(const file of manifest.files){
   written.push({filename,bytes:bytes.byteLength});
 }
 const localCss=manifest.css.replace(
-  /https:\/\/fonts\.gstatic\.com\/[^/]+\/([^/]+\.woff2)/g,
+  /https:\/\/fonts\.gstatic\.com\/(?:[^/]+\/)+([^/]+\.woff2)/g,
   '/assets/urunk-fonts-v45/$1'
 );
 assert.ok(!/fonts\.gstatic\.com|fonts\.googleapis\.com/.test(localCss),'font CSS must be self-hosted');
