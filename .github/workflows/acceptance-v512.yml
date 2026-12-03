@@ -40,6 +40,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Confirm lock unchanged
         run: git diff --exit-code -- package-lock.json
+      - name: Apply isolated native CRM D1 migrations
+        run: ./node_modules/.bin/wrangler d1 migrations apply urunk-v5141-acceptance --local --config wrangler.native-acceptance.jsonc --yes
       - name: Typecheck
         run: npm run lint
       - name: Build candidate website
