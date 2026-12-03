@@ -1,0 +1,348 @@
+{
+  "version": "5.1.4.2",
+  "sourceModules": [
+    "index.html",
+    "worker.ts",
+    "src/main.tsx",
+    "src/App.tsx",
+    "src/index.css",
+    "src/data/servicesData.ts",
+    "src/data/locationsData.ts",
+    "src/data/industriesData.ts",
+    "src/data/blogPostsEN.ts",
+    "src/data/blogPostsFR.ts",
+    "src/data/caseStudies.ts",
+    "src/data/copy/pricing.en.ts",
+    "src/data/copy/pricing.fr.ts",
+    "src/pages/Home.tsx",
+    "src/pages/fr/HomeFR.tsx",
+    "src/pages/About.tsx",
+    "src/pages/fr/AboutFR.tsx",
+    "src/pages/Work/Index.tsx",
+    "src/pages/fr/WorkFR.tsx",
+    "src/pages/Pricing.tsx",
+    "src/pages/fr/PricingFR.tsx",
+    "src/pages/Services/Index.tsx",
+    "src/pages/fr/Services/IndexFR.tsx",
+    "src/pages/Services/WebsiteDesign.tsx",
+    "src/pages/fr/Services/WebsiteDesignFR.tsx",
+    "src/pages/Services/GoogleAds.tsx",
+    "src/pages/Services/GoogleAdsMorocco.tsx",
+    "src/pages/fr/Services/GoogleAdsFR.tsx",
+    "src/pages/fr/Services/GoogleAdsMarocFR.tsx",
+    "src/pages/Services/DirectBooking.tsx",
+    "src/pages/fr/Services/ReservationDirecte.tsx",
+    "src/pages/Services/HotelWebsiteDesign.tsx",
+    "src/pages/fr/Services/SiteWebHotel.tsx",
+    "src/pages/Services/HotelSeo.tsx",
+    "src/pages/fr/Services/SeoHotel.tsx",
+    "src/pages/Industries/IndustryLandingPage.tsx",
+    "src/pages/Blog/Index.tsx",
+    "src/pages/Blog/Post.tsx",
+    "src/pages/fr/BlogFR.tsx",
+    "src/pages/Contact.tsx",
+    "src/pages/fr/ContactFR.tsx",
+    "src/components/OptimizedImage.tsx",
+    "src/components/ImageWithSkeleton.tsx",
+    "src/components/CookieConsent.tsx",
+    "src/components/ui/Section.tsx",
+    "src/components/navigation/MobileNav.tsx",
+    "src/components/navigation/FooterNav.tsx",
+    "src/components/Home/BottomFormSection.tsx",
+    "src/components/fr/HomeFR/BottomFormSectionFR.tsx",
+    "src/components/SEO/StructuredData.tsx",
+    "src/utils/contactClient.ts",
+    "src/utils/attribution.ts",
+    "src/utils/analytics.ts",
+    "src/server/contactApi.ts",
+    "src/server/crmApi.ts"
+  ],
+  "logicalChunks": [
+    {
+      "stem": "index",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/main.tsx",
+        "src/App.tsx"
+      ]
+    },
+    {
+      "stem": "vendor-react",
+      "ext": ".js",
+      "min": 1,
+      "sources": []
+    },
+    {
+      "stem": "vendor-helmet",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/main.tsx"
+      ]
+    },
+    {
+      "stem": "vendor-router",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/App.tsx"
+      ]
+    },
+    {
+      "stem": "vendor-icons",
+      "ext": ".js",
+      "min": 1,
+      "sources": []
+    },
+    {
+      "stem": "chunk-services-data",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/data/servicesData.ts"
+      ]
+    },
+    {
+      "stem": "chunk-locations-data",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/data/locationsData.ts"
+      ]
+    },
+    {
+      "stem": "chunk-industries-data",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/data/industriesData.ts"
+      ]
+    },
+    {
+      "stem": "chunk-home-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/HomeFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-home",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/Home.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-about-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/AboutFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-about",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/About.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-work-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/WorkFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-index",
+      "ext": ".js",
+      "min": 2,
+      "sources": [
+        "src/pages/Services/Index.tsx",
+        "src/pages/Blog/Index.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-industry-landing-page",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/Industries/IndustryLandingPage.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-pricing",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/Pricing.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-pricing-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/PricingFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-website-design",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/Services/WebsiteDesign.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-website-design-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/Services/WebsiteDesignFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-google-ads-maroc-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/Services/GoogleAdsMarocFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-google-ads-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/Services/GoogleAdsFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-google-ads-morocco",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/Services/GoogleAdsMorocco.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-blog-posts-en",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/data/blogPostsEN.ts"
+      ]
+    },
+    {
+      "stem": "chunk-blog-posts-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/data/blogPostsFR.ts"
+      ]
+    },
+    {
+      "stem": "chunk-blog-fr",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/fr/BlogFR.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-post",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/pages/Blog/Post.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-section",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/components/ui/Section.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-optimized-image",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/components/OptimizedImage.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-contact-client",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/utils/contactClient.ts"
+      ]
+    },
+    {
+      "stem": "chunk-footer-nav",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/components/navigation/FooterNav.tsx"
+      ]
+    },
+    {
+      "stem": "chunk-cookie-consent",
+      "ext": ".js",
+      "min": 1,
+      "sources": [
+        "src/components/CookieConsent.tsx"
+      ]
+    },
+    {
+      "stem": "index",
+      "ext": ".css",
+      "min": 1,
+      "sources": [
+        "src/index.css"
+      ]
+    }
+  ],
+  "retiredModules": [
+    {
+      "stem": "chunk-section-heading",
+      "identifier": "SectionHeading",
+      "replacementSources": [
+        "src/components/ui/Section.tsx"
+      ],
+      "reason": "The current component tree uses the native Section primitive and page-authored headings; no separate SectionHeading lazy module is required."
+    },
+    {
+      "stem": "chunk-eyebrow",
+      "identifier": "Eyebrow",
+      "replacementSources": [
+        "src/pages/Home.tsx",
+        "src/pages/fr/HomeFR.tsx"
+      ],
+      "reason": "Eyebrow labels are rendered by page JSX; no standalone Eyebrow lazy module is required."
+    }
+  ],
+  "requiredRoutes": [
+    "index.html",
+    "en.html",
+    "services/index.html",
+    "services/creation-site-web/index.html",
+    "tarifs/index.html",
+    "realisations/index.html",
+    "en/work/index.html",
+    "blog/index.html",
+    "en/blog/index.html",
+    "contact/index.html",
+    "en/contact/index.html"
+  ]
+}
