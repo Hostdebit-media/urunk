@@ -106,8 +106,11 @@ const retiredImportReferences=sourceMap.retiredModules.flatMap(item=>{
 });
 const workerText=fs.readFileSync(path.join(root,'worker.ts'),'utf8');
 const legacyOverlayRuntimeReferences=/live-content-overlay-v48|URUNK_PATCH_DATA|urunkAssetResponse/.test(workerText);
+const emittedAssetNames=new Set(assetFiles.map(file=>path.posix.basename(file)));
+const exactLegacyAssetMatches=legacyTargets.filter(target=>emittedAssetNames.has(path.posix.basename(target)));
 const oldAssetReferencesInBuild=legacyTargets.filter(target=>{
   const name=path.posix.basename(target);
+  if(emittedAssetNames.has(name))return false;
   return distFiles.some(file=>{
     if(!/\.(?:html|js|css|json)$/.test(file))return false;
     return fs.readFileSync(file,'utf8').includes(name);
@@ -140,7 +143,7 @@ const report={
   unmatched_source_patch_pairs:unmatchedSourcePatches,
   retired_import_references:retiredImportReferences,
   legacy_overlay_runtime_references:legacyOverlayRuntimeReferences,
-  old_hashed_asset_references_in_build:oldAssetReferencesInBuild,
+  exact_legacy_asset_hash_matches:exactLegacyAssetMatches,\n  old_hashed_asset_references_in_build:oldAssetReferencesInBuild,
   logical_chunk_inventory:logicalChunkInventory,
   legacy_asset_mapping:legacyAssetResults
 };
