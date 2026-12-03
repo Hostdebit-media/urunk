@@ -14,7 +14,7 @@ export default function BlogIndex() {
       type: 'Article',
       url: 'https://urunk.com/en/blog',
       headline: 'Hotel Marketing Blog: Direct Booking Guides | Urunk',
-      description: 'Actionable advice, SEO tips, and ad strategies for hotels, riads, and tour operators looking to increase direct bookings in Morocco & worldwide.',
+      description: 'Practical guides for hotels and riads in Morocco: direct booking costs, website performance, local SEO and acquisition measurement.',
       datePublished: '2026-01-15',
       lang: 'en'
     }),
@@ -23,7 +23,7 @@ export default function BlogIndex() {
       "@type": "Blog",
       "@id": "https://urunk.com/en/blog#blog",
       "name": "Urunk Tourism Marketing & Direct Booking Blog",
-      "description": "Expert advice, SEO tips, and ad strategies for hotels, riads, and tour operators.",
+      "description": "Practical guides for hotels and riads in Morocco, covering direct booking costs, website performance, local SEO and acquisition measurement.",
       "url": "https://urunk.com/en/blog",
       "inLanguage": "en-US",
       "publisher": {
@@ -56,7 +56,7 @@ export default function BlogIndex() {
     <div className="w-full bg-bg-light text-primary">
       <SEO
         title="Hospitality Marketing Blog | Urunk Agency"
-        description="Actionable advice, SEO tips, and ad strategies for hotels, riads, and tour operators looking to increase direct bookings in Morocco & worldwide."
+        description="Practical guides for hotels and riads in Morocco: direct booking costs, website performance, local SEO and acquisition measurement."
         schema={schemaMarkup}
       />
 
@@ -67,7 +67,7 @@ export default function BlogIndex() {
             Hospitality Marketing Insights
           </h1>
           <p className="text-lg md:text-xl text-primary/80 max-w-[62ch] leading-relaxed">
-            Learn how to reduce OTA commissions, optimize your website, and run high-ROI ad campaigns for your tourism business.
+            Explore practical guides on direct booking costs, website performance, local SEO and acquisition measurement for hotels and riads in Morocco.
           </p>
         </div>
       </Section>

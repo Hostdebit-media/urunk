@@ -14,7 +14,7 @@ export default function BlogFR() {
       type: "Article",
       url: "https://urunk.com/blog",
       headline: "Blog Marketing Riad : Conseils & Stratégies SEO | Urunk",
-      description: "Conseils pratiques, astuces SEO et stratégies publicitaires pour hôtels, riads et agences de voyage cherchant à augmenter leurs réservations directes au Maroc.",
+      description: "Guides pratiques pour hôtels et riads au Maroc : coûts de réservation directe, performance web, SEO local et mesure de l’acquisition.",
       datePublished: "2026-01-15",
       lang: "fr"
     }),
@@ -24,7 +24,7 @@ export default function BlogFR() {
       "@id": "https://urunk.com/blog#blog",
       name: "Blog Urunk - Stratégies de Réservation Directe Hôtellerie",
       description:
-        "Conseils d'experts et stratégies publicitaires pour hôtels, riads et voyagistes.",
+        "Guides pratiques pour hôtels et riads au Maroc, sur les coûts de réservation directe, la performance web, le SEO local et la mesure de l’acquisition.",
       url: "https://urunk.com/blog",
       inLanguage: "fr-MA",
       publisher: {
@@ -57,7 +57,7 @@ export default function BlogFR() {
     <div className="w-full bg-bg-light text-primary">
       <SEO
         title="Blog Marketing Touristique & Réservations Directes | Urunk"
-        description="Conseils pratiques, astuces SEO et stratégies publicitaires pour hôtels, riads et agences de voyage cherchant à augmenter leurs réservations directes au Maroc."
+        description="Guides pratiques pour hôtels et riads au Maroc : coûts de réservation directe, performance web, SEO local et mesure de l’acquisition."
         schema={schemaMarkup}
       />
 
