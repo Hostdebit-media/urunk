@@ -16,5 +16,17 @@
   },
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  "d1_databases": [
+    {
+      "binding": "CRM_DB",
+      "database_name": "urunk-production-crm",
+      "database_id": "159f85de-a8ad-42a8-af79-592680e32a9c"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
 }
