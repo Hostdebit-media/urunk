@@ -26,7 +26,7 @@ export default function WebsiteDesignFR() {
     },
     {
       q: "Quels moteurs de réservation (PMS) et moyens de paiement intégrez-vous dans le forfait ?",
-      a: "L'intégration technique de votre moteur de réservation existant (Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy, Guesty) est incluse dès le forfait à 12 000 MAD. Les abonnements logiciels PMS et les frais de passerelle monétique (CMI ou Payzone en dirhams marocains, ou Stripe pour les sociétés éligibles) restent facturés directement par ces éditeurs sans marge ni commission d'Urunk.",
+      a: "Le forfait à partir de 12 000 MAD inclut le raccordement standard convenu si le moteur le permet. Avant devis, nous vérifions votre formule PMS, les API ou widgets disponibles, l'éligibilité monétique et les tests nécessaires. Les intégrations spécifiques font l'objet d'un chiffrage séparé. Les abonnements PMS et frais de paiement sont facturés par leurs fournisseurs.",
     },
     {
       q: "À qui appartiennent le site internet, le nom de domaine et les contenus après livraison ?",
@@ -38,7 +38,7 @@ export default function WebsiteDesignFR() {
     },
     {
       q: "En combien de réservations directes un forfait à 12 000 MAD est-il rentabilisé ?",
-      a: "À titre d'exemple illustratif (non garanti, variable selon votre tarif moyen et votre taux d'occupation), pour un hôtel ou riad facturant 1 500 MAD la nuitée et économisant 20 % de commission OTA (soit 300 MAD par nuitée), 40 nuitées transférées en réservation directe sur votre site officiel compensent l'investissement initial de 12 000 MAD.",
+      a: "Exemple d'économie brute : à 1 500 MAD la nuitée et avec une commission OTA supposée de 20 %, 40 nuitées transférées évitent 12 000 MAD de commissions. Pour calculer l'amortissement réel, déduisez les frais de paiement, logiciel, publicité, maintenance et autres coûts supplémentaires du canal direct.",
     },
   ];
 

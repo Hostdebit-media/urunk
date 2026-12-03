@@ -26,7 +26,7 @@ export default function WebsiteDesign() {
     },
     {
       q: "Which booking engines (PMS) and Moroccan payment gateways are supported?",
-      a: "Technical integration with major PMS and Channel Manager platforms—including Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy, and Guesty—is included starting from our 12,000 MAD package. Third-party PMS subscriptions and payment gateway fees (CMI or Payzone in MAD, or Stripe for eligible entities) are billed directly by those providers with zero markup from Urunk.",
+      a: "The 12,000 MAD starting package includes the agreed standard booking-engine connection where supported. Before quoting, we check your PMS plan, available API or widget, payment-provider eligibility and testing requirements. Custom integrations are scoped separately. PMS subscriptions and payment fees are billed by the providers.",
     },
     {
       q: "Who owns the website, domain, and source code after completion?",
@@ -38,7 +38,7 @@ export default function WebsiteDesign() {
     },
     {
       q: "How many direct room nights pay back a 12,000 MAD website build?",
-      a: "As an illustrative example (not a guaranteed outcome, since results depend on ADR and occupancy), if your property averages 1,500 MAD per night and saves a 20% OTA commission (300 MAD per room night), shifting 40 room nights onto your official website recovers the 12,000 MAD build cost.",
+      a: "Illustrative gross-savings example: at 1,500 MAD per night and an assumed 20% OTA commission, 40 shifted room nights avoid 12,000 MAD in gross commissions. Actual payback requires subtracting payment fees, software, media, maintenance and other incremental direct-channel costs.",
     },
   ];
 

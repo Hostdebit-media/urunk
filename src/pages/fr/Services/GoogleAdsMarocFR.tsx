@@ -73,7 +73,7 @@ export default function GoogleAdsMarocFR() {
       deliverables: [
         'Protection de marque hôtelière et liens officiels Google Hotel Center',
         'Ciblage géolocalisé des voyageurs internationaux à haut panier moyen',
-        'Mesure exacte du chiffre d’affaires direct généré dans votre PMS',
+        'Mesure du chiffre d’affaires attribuable selon les données PMS et le suivi disponible',
       ],
     },
     {
@@ -115,7 +115,7 @@ export default function GoogleAdsMarocFR() {
       cities: 'Marrakech, Agadir, Essaouira, Fès, Ouarzazate',
       avgCpc: '4,00 – 11,50 MAD',
       recommendedBudget: '5 000 – 15 000 MAD / mois',
-      primaryKpi: 'Réservations directes PMS sans commission (ROAS 5x–9x)',
+      primaryKpi: 'Réservations directes attribuables et ROAS observé (selon les données disponibles)',
     },
     {
       sector: 'E-commerce & Marques D2C',
