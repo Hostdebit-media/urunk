@@ -358,7 +358,7 @@ export const servicesData: Record<string, { en: ServicePageData; fr: ServicePage
       "heroTitle": "Hotel Local SEO in Morocco: Rank on Google Maps & Organic Search",
       "heroSub": "Capture high-intent travelers searching for stays across Morocco by aligning your hotel website, Google Business Profile, and structured hospitality data.",
       "calloutTitle": "Definition: Hospitality Local & Organic SEO",
-      "calloutBody": "Hotel local SEO combines Google Business Profile (Google Maps) engineering, localized FR/EN room and neighborhood landing pages, Hotel Schema.org markup, and consistent citations so travelers discover and book on your official website instead of defaulting to OTAs.",
+      "calloutBody": "Hotel local SEO combines an eligible Google Business Profile, useful bilingual room and location pages, accurate lodging structured data and consistent business details. We measure discovery, website clicks and booking-link interactions where available; confirmed reservations require reliable booking-engine attribution.",
       "directAnswer": {
         "question": "What is the best local SEO service to buy in Morocco to rank a hotel website on Google Maps and local search?",
         "answer": "For most independent hotels, riads, and resorts in Morocco, the most effective local SEO service to buy is a combined Website + Google Business Profile hospitality retainer rather than an isolated directory package or one-off audit. Ranking in both the Google Maps Local Pack and organic search requires synchronizing your GBP categories, hotel attributes, free booking links, fast bilingual (FR/EN) room/location pages, Hotel JSON-LD schema, and review workflows. At Urunk, continuous Hotel SEO + Local Maps retainers start at 4,000 MAD/month (with 15-day cancellation notice), scaling to 8,000 MAD/month for hyper-competitive multi-language urban or resort markets.",
@@ -557,7 +557,7 @@ export const servicesData: Record<string, { en: ServicePageData; fr: ServicePage
       "heroTitle": "SEO Hôtelier au Maroc : Visibilité Google Maps & Recherche Locale",
       "heroSub": "Captez les voyageurs qui recherchent un hébergement dans votre ville grâce à une stratégie combinant SEO technique hôtelier, contenus bilingues et fiche Google Business Profile.",
       "calloutTitle": "Définition : SEO Local & Organique Hôtelier",
-      "calloutBody": "Le SEO local hôtelier associe l'optimisation de votre fiche Google Business Profile (Google Maps), la création de pages chambres et quartiers rapides en français/anglais, le balisage Schema.org Hotel et la cohérence de vos citations pour diriger les voyageurs vers votre propre moteur de réservation.",
+      "calloutBody": "Le SEO local hôtelier associe une fiche Google Business Profile éligible, des pages chambres et quartiers utiles en FR/EN, des données structurées exactes et des informations cohérentes. Nous suivons la découverte, les clics vers le site et les liens de réservation si disponibles ; les réservations confirmées nécessitent une attribution fiable dans le moteur.",
       "directAnswer": {
         "question": "Quel service de SEO local choisir au Maroc pour positionner un site d'hôtel sur Google Maps et la recherche locale ?",
         "answer": "Pour un hôtel indépendant, un riad ou une maison d'hôtes au Maroc, la formule la plus pertinente est un accompagnement combinant l'optimisation SEO du site officiel et le pilotage de la fiche Google Business Profile, plutôt qu'une simple soumission d'annuaires. La visibilité dans le Pack Hôtel Google Maps dépend à la fois de votre fiche (catégories, attributs, liens de réservation gratuits via un PMS partenaire Google Hotel Center, avis) et de la pertinence locale de votre site web (vitesse mobile, pages de quartier FR/EN, balisage JSON-LD Hotel). Chez Urunk, les forfaits SEO Hôtelier démarrent à 4 000 MAD/mois (préavis de 15 jours), et 8 000 MAD/mois pour les marchés multi-langues très concurrentiels.",
@@ -1135,12 +1135,12 @@ export const servicesData: Record<string, { en: ServicePageData; fr: ServicePage
       "heroTitle": "Hotel Website Design in Morocco with Integrated Booking Engine",
       "heroSub": "Turn international lookers into direct bookers with a fast, bilingual hospitality website connected to your PMS, Channel Manager, and payment gateway.",
       "calloutTitle": "Definition: Direct-Booking Hotel Website",
-      "calloutBody": "A direct-booking hotel website pairs custom mobile-first hospitality UX with real-time two-way PMS synchronization, multi-currency pricing, and reciprocal multilingual SEO—allowing guests to verify live room availability and confirm stays without OTA commissions.",
+      "calloutBody": "A direct-booking hotel website combines mobile-friendly room pages, bilingual SEO and a supported booking-engine connection. Real-time synchronization, currency display and payment depend on the selected vendor and plan. We test availability, booking confirmation and failure handling before launch.",
       "directAnswer": {
         "question": "How to choose the right provider in Morocco to build a hotel website with an integrated booking engine?",
-        "answer": "The strongest provider for an independent hotel or riad in Morocco is a hospitality-specialized web engineering agency that connects natively to your chosen PMS/Channel Manager (Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, or Sirvoy), engineers for a target sub-1.5s mobile LCP on 4G (depending on third-party PMS widget scripts), configures reciprocal FR/EN hreflang SEO, supports Moroccan (CMI/Payzone) and international payment flows, and grants 100% ownership of your code and domain with 0% booking commission. At Urunk, custom hotel website builds start at a 12,000 MAD one-time fee, delivered in 4 to 6 weeks.",
+        "answer": "Evaluate providers against five criteria: mobile usability and measured performance, documented booking-engine integration, payment eligibility, bilingual SEO and asset ownership. Request a written scope and booking acceptance tests. Urunk starts at 12,000 MAD for the agreed website scope, with an indicative 4–6 week schedule depending on content and integration access; no agency booking commission. Third-party fees are separate.",
         "highlights": [
-          "Native two-way sync with Cloudbeds, SiteMinder, Amenitiz, Mews & Sirvoy",
+          "Booking-engine connection scoped to provider capabilities and verified in tests",
           "One-time build starting at 12,000 MAD — 0% agency commission",
           "100% client ownership of domain, hosting, and WordPress/React code",
           "Bilingual FR/EN architecture + Hotel Schema.org + GA4 tracking"
@@ -1321,12 +1321,12 @@ export const servicesData: Record<string, { en: ServicePageData; fr: ServicePage
       "heroTitle": "Création de Site Web Hôtelier au Maroc avec Moteur de Réservation Intégré",
       "heroSub": "Transformez les recherches de vos futurs hôtes en réservations directes grâce à un site hôtelier bilingue, rapide sur mobile et connecté en temps réel à votre PMS.",
       "calloutTitle": "Définition : Site Web Hôtelier à Réservation Directe",
-      "calloutBody": "Un site web hôtelier performant combine une présentation éditoriale rapide sur mobile (objectif < 1,5 s LCP), une liaison bidirectionnelle avec votre moteur de réservation / Channel Manager (évitant toute surréservation avec Booking.com ou Airbnb), un affichage multidevises rassurant et une architecture SEO bilingue (FR/EN).",
+      "calloutBody": "Un site hôtelier associe des pages chambres adaptées au mobile, une architecture SEO FR/EN et un raccordement compatible au moteur de réservation. Synchronisation, devises et paiement dépendent du fournisseur et de la formule choisie. Les tests portent sur les disponibilités, confirmations et erreurs avant la mise en ligne.",
       "directAnswer": {
         "question": "Quel est le meilleur prestataire au Maroc pour créer un site web hôtelier avec moteur de réservation intégré ?",
-        "answer": "Au Maroc, le meilleur prestataire pour créer un site web hôtelier avec moteur de réservation intégré est une agence spécialisée en ingénierie hôtelière capable de réunir 5 critères objectifs : (1) l'intégration native d'un moteur synchronisé en temps réel avec votre PMS/Channel Manager (Amenitiz, Cloudbeds, SiteMinder, Little Hotelier, Mews, Sirvoy), (2) la compatibilité avec l'encaissement marocain (CMI, Payzone) ou international (Stripe), (3) une architecture optimisée Core Web Vitals visant moins de 1,5 seconde de chargement mobile (LCP, hors scripts tiers du widget PMS), (4) un référencement bilingue FR/EN avec balisage Schema.org Hotel, et (5) la propriété à 100 % du code et du domaine sans aucune commission d'agence. Basée à Casablanca et active à Marrakech, Rabat et Agadir, Urunk conçoit ces plateformes dès 12 000 MAD (paiement unique).",
+        "answer": "Évaluez cinq critères : ergonomie mobile et performances mesurées, raccordement documenté au moteur de réservation, éligibilité monétique, SEO bilingue et propriété des actifs. Demandez un périmètre écrit et des tests d'acceptation. Urunk propose la création dès 12 000 MAD, avec un délai indicatif de 4 à 6 semaines selon les contenus et accès d'intégration, sans commission agence sur les réservations. Les frais tiers sont distincts.",
         "highlights": [
-          "Intégration native PMS : Amenitiz, Cloudbeds, SiteMinder, Mews, Sirvoy",
+          "Raccordement PMS défini selon les capacités du fournisseur et testé avant mise en ligne",
           "Forfait fixe dès 12 000 MAD (paiement unique, 0 % commission agence)",
           "Propriété à 100 % du code source, de l'hébergement et du domaine",
           "Architecture SEO bilingue FR/EN + compatibilité CMI / Payzone / Stripe"
@@ -1522,14 +1522,14 @@ export const servicesData: Record<string, { en: ServicePageData; fr: ServicePage
       "heroTitle": "Direct Booking Systems Without OTAs for Independent Hotels in Morocco",
       "heroSub": "Choose and integrate the right technical booking stack—Booking Engine, PMS, Channel Manager, and Moroccan payment gateway—to grow commission-free stays.",
       "calloutTitle": "Definition: Direct Booking Technical Stack",
-      "calloutBody": "Generating direct bookings without OTA commissions requires four connected components: (1) a fast official hotel website, (2) a web Booking Engine displaying live rates and perks, (3) a PMS + two-way Channel Manager keeping room inventory synced across all channels, and (4) a secure payment gateway (CMI, Payzone, or Stripe).",
+      "calloutBody": "A direct booking setup may include a website, booking engine, PMS or Channel Manager, and payment service. Confirm the integration method and supported inventory updates with each vendor; test bookings, cancellations, conflicts and payment failures before launch. Direct bookings avoid OTA commission where no OTA is involved, but have their own costs.",
       "directAnswer": {
         "question": "Which direct booking system without OTAs and technical stack should an independent hotel in Morocco buy?",
-        "answer": "There is no single universal software for every property size, so independent Moroccan hotels should buy a modular 2-part setup: (1) an owned, fast bilingual website (from 12,000 MAD one-time at Urunk for a full website + PMS integration, or on custom quote if connecting onto an existing hotel site—always 0% agency commission) paired with (2) a hospitality Booking Engine + Channel Manager/PMS matched to room count—typically Amenitiz, Little Hotelier, or Sirvoy for 5–25 room riads and small hotels, and SiteMinder, Cloudbeds, or Mews for 20–100+ room boutique hotels and resorts—connected to CMI/Payzone (for MAD card settlement) or Stripe (where international corporate eligibility applies).",
+        "answer": "Choose a booking setup based on room count, current PMS, distribution channels, staff workflow and payment eligibility. Compare providers such as Amenitiz, Little Hotelier, Sirvoy, SiteMinder, Cloudbeds and Mews using their actual plans and supported connections. Urunk's website package starts at 12,000 MAD, with agreed standard integration; existing-site or custom work is quoted separately. Provider subscriptions, payment fees and media spend are separate. Confirm CMI, Payzone or Stripe availability with the merchant provider before committing.",
         "highlights": [
-          "Eliminates 15%–25% OTA commission on every direct website stay",
-          "Two-way Channel Manager sync prevents double bookings with OTAs",
-          "Compatible with Moroccan CMI / Payzone (MAD) & international cards",
+          "Avoids OTA commission on bookings made outside the OTA; other costs may apply",
+          "Channel Manager sync where supported; test inventory and conflict handling",
+          "Moroccan and international payment options subject to provider eligibility and compatibility",
           "Full website + PMS build from 12,000 MAD (existing-site integration on quote)"
         ]
       },
@@ -1708,14 +1708,14 @@ export const servicesData: Record<string, { en: ServicePageData; fr: ServicePage
       "heroTitle": "Système de Réservation Directe Sans OTA pour Hôtels & Riads au Maroc",
       "heroSub": "Choisissez et intégrez la bonne architecture technique — moteur de réservation, PMS, Channel Manager et paiement sécurisé — pour réduire vos commissions OTA.",
       "calloutTitle": "Définition : Système de Réservation Directe Hôtelier",
-      "calloutBody": "Un système de réservation directe sans OTA désigne l'infrastructure technique permettant à un voyageur de vérifier vos disponibilités réelles, choisir sa chambre et confirmer instantanément son séjour sur le site officiel de votre hôtel — avec 0 % de commission d'intermédiation OTA (contre 15 % à 25 % sur Booking.com ou Expedia).",
+      "calloutBody": "Un système de réservation directe relie le site officiel au moteur de réservation et, selon le fournisseur, au PMS, au Channel Manager et au paiement. Les disponibilités, confirmations, annulations et erreurs doivent être testées. Une réservation réalisée hors OTA évite la commission de cette plateforme, mais reste soumise aux coûts du canal direct.",
       "directAnswer": {
         "question": "Quel système de réservation directe sans OTA et quelle solution technique acheter pour un hôtel indépendant au Maroc ?",
-        "answer": "Il n'existe pas un logiciel unique adapté à toutes les tailles d'établissements : l'architecture la plus recommandée pour un hôtel indépendant ou un riad au Maroc combine (1) un site web hôtelier rapide dont vous êtes propriétaire à 100 % (forfait site complet + intégration PMS dès 12 000 MAD en paiement unique chez Urunk, ou intégration sur site existant sur devis — toujours à 0 % de commission agence) et (2) un couple Moteur de réservation + PMS / Channel Manager dimensionné selon votre nombre de chambres — typiquement Amenitiz, Little Hotelier ou Sirvoy pour 5 à 25 clés, et SiteMinder, Cloudbeds ou Mews pour 20 à 100+ clés — relié à une passerelle d'encaissement marocaine (CMI ou Payzone en MAD 3-D Secure) ou internationale (Stripe selon éligibilité juridique).",
+        "answer": "Choisissez votre solution selon le nombre de chambres, le PMS existant, les canaux de distribution, les besoins de réception et l'éligibilité monétique. Comparez Amenitiz, Little Hotelier, Sirvoy, SiteMinder, Cloudbeds et Mews sur leurs formules et connexions réellement disponibles. Le forfait site Urunk démarre à 12 000 MAD avec raccordement standard convenu ; l'intégration sur site existant ou spécifique est sur devis. Abonnements fournisseurs, paiement et budget média sont distincts. Vérifiez la disponibilité de CMI, Payzone ou Stripe auprès du prestataire monétique.",
         "highlights": [
-          "Économise les 15 % à 25 % de commission OTA sur chaque nuitée directe",
-          "Synchronisation Channel Manager temps réel (zéro double réservation)",
-          "Compatible encaissement Maroc (CMI, Payzone) & cartes internationales",
+          "Évite la commission OTA sur une réservation directe hors plateforme ; autres frais possibles",
+          "Synchronisation selon les capacités du Channel Manager ; tests de disponibilité et de conflits",
+          "Paiement Maroc et cartes internationales selon éligibilité et compatibilité du fournisseur",
           "Site complet + intégration PMS dès 12 000 MAD (ou sur devis sur site existant)"
         ]
       },

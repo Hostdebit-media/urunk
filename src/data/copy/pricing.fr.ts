@@ -62,11 +62,11 @@ export const pricingCopyFR = {
       },
       {
         q: "Les frais de gestion incluent-ils le budget publicitaire ?",
-        a: "Non. Nos honoraires de 3 000 à 4 000 MAD/mois couvrent la stratégie, la création et l'optimisation des campagnes. Vous paierez directement Google ou TripAdvisor pour les clics."
+        a: "Non. La gestion des campagnes démarre à 4 000 MAD/mois, hors budget média. Vous réglez directement les plateformes publicitaires. Le devis précise le périmètre, le suivi, les frais tiers et les taxes applicables."
       },
       {
-        q: "Quel est le budget publicitaire minimum requis ?",
-        a: "Pour générer des résultats significatifs, nous demandons à nos clients de s'engager sur un budget publicitaire minimum de 3 000 MAD/mois, payé directement aux plateformes."
+        q: "Quel budget média prévoir ?",
+        a: "Le budget média dépend du marché, du coût par clic, des conversions observées et du périmètre. Pour une PME locale sur Google Search, notre repère publié est de 3 500 à 6 000 MAD/mois, réglés directement à Google, sans garantie de résultats."
       }
     ]
   },

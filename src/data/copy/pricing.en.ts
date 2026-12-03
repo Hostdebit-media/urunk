@@ -62,11 +62,11 @@ export const pricingCopyEN = {
       },
       {
         q: "Do management fees include the ad budget?",
-        a: "No. Our fees of 3,000 to 4,000 MAD/month cover strategy, creation, and campaign optimization. You will pay Google or TripAdvisor directly for clicks."
+        a: "No. Campaign management starts at 4,000 MAD/month, excluding media spend. You pay the advertising platforms directly. The written proposal specifies campaign scope, tracking, third-party fees and applicable taxes."
       },
       {
-        q: "What is the minimum required ad budget?",
-        a: "To generate significant results, we ask our clients to commit to a minimum ad budget of 3,000 MAD/month, paid directly to the platforms."
+        q: "What media budget should I plan?",
+        a: "A starting media budget depends on the market, cost per click, conversion history and campaign scope. For local SME Google Search campaigns, our published reference is 3,500–6,000 MAD/month, paid directly to Google, not a guaranteed results threshold."
       }
     ]
   },
