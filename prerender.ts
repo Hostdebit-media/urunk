@@ -1812,19 +1812,19 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
           </h2>
           <p style="color: #4a5568; line-height: 1.7; margin-bottom: 1rem;">
             ${isFR
-              ? "Dans l'hôtellerie et le tourisme au Maroc, la majorité des établissements perdent entre 15 % et 25 % de leur chiffre d'affaires brut en commissions versées aux plateformes tierces (Booking.com, Expedia, GetYourGuide). Parallèlement, de nombreuses PME à Casablanca et Rabat souffrent de sites institutionnels lents qui ne convertissent pas les décideurs B2B sur mobile. Nos études de cas détaillent comment la refonte technique sous architecture rapide (< 1,5 seconde), l'intégration native des moteurs PMS (Cloudbeds, Mews, SiteMinder) et le ciblage Google Search permettent de reprendre le contrôle commercial."
-              : "Across Morocco's hospitality and tourism sectors, independent properties routinely surrender 15% to 25% of gross room and excursion revenue to third-party OTA intermediaries such as Booking.com, Expedia, and GetYourGuide. Meanwhile, corporate service providers in Casablanca and Rabat often rely on slow legacy websites that fail to capture high-intent mobile searchers. Our applied strategy case studies document how sub-second web engineering, frictionless PMS checkout integration (Cloudbeds, Mews, SiteMinder), and precision Google Search & Maps campaigns rebuild direct revenue sovereignty."}
+              ? "Dans l’hôtellerie et le tourisme au Maroc, les coûts de distribution dépendent des contrats, des canaux et des systèmes de réservation. Les PME ont également besoin de sites accessibles et de parcours de demande adaptés au mobile. Les scénarios présentés ci-dessous expliquent comment cadrer une refonte, une intégration ou une campagne et quelles données suivre, sans présumer de résultats."
+              : "In Morocco’s hospitality and tourism sectors, distribution costs depend on supplier contracts, channels and booking systems. B2B companies also need accessible websites and mobile-friendly inquiry journeys. The scenarios below show how to scope a redesign, integration or campaign and which data to measure, without assuming results."}
           </p>
           <p style="color: #4a5568; line-height: 1.7; margin: 0;">
             ${isFR
-              ? "Chaque architecture présentée ci-dessous repose sur des indicateurs mesurables : coût par acquisition (CPA), part des réservations directes face aux OTA, positionnement dans le Pack Local Google Maps Top 3 et retour sur dépenses publicitaires (ROAS). Nos déploiements sont livrés clé en main en 4 à 6 semaines à tarif fixe dès 12 000 MAD, accompagnés de notre garantie contractuelle de performance de 90 jours."
-              : "Every framework showcased below is anchored on verifiable commercial KPIs: Cost Per Acquisition (CPA), direct-to-OTA booking ratio, Google Maps Local 3-Pack rankings, and Return on Ad Spend (ROAS). All custom website builds start at a transparent 12,000 MAD fixed investment delivered in 4 to 6 weeks, backed by our contractual 90-day performance guarantee."}
+              ? "Les dossiers ci-dessous sont des scénarios pédagogiques, sauf indication explicite de résultats clients vérifiés. Ils expliquent comment définir un coût par acquisition (CPA), une part de réservations directes, une visibilité locale et un ROAS. Les objectifs chiffrés ne sont ni des résultats clients constatés, ni des garanties."
+              : "The frameworks below are illustrative scenarios unless explicitly identified as verified client results. They explain how to define cost per acquisition (CPA), direct booking share, local search visibility and return on ad spend (ROAS). Illustrative targets are not observed client outcomes or guarantees."}
           </p>
         </section>
 
         <section style="margin-bottom: 3rem;">
           <h2 style="color: #0F2D25; font-size: 1.8rem; margin-bottom: 1.5rem; font-family: Georgia, serif;">
-            ${isFR ? 'Dossiers Stratégiques & Études Sectorielles Détaillées' : 'Detailed Sector Case Studies & Strategic Blueprints'}
+            ${isFR ? 'Scénarios Illustratifs d’Acquisition' : 'Illustrative Acquisition Scenarios'}
           </h2>
           <div style="display: flex; flex-direction: column; gap: 2rem;">
             ${caseStudies.map(study => {
