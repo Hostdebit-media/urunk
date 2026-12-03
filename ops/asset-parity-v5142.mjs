@@ -39,7 +39,7 @@ const relativeFiles=distFiles.map(file=>path.relative(dist,file).split(path.sep)
 const assetFiles=relativeFiles.filter(file=>file.startsWith('assets/'));
 const sourceTextExtensions=/\.(?:ts|tsx|js|jsx|css|html|txt|md|json|xml|csv|jsonc)$/.test.bind(/\.(?:ts|tsx|js|jsx|css|html|txt|md|json|xml|csv|jsonc)$/);
 const sourceFiles=[...walk(path.join(root,'src')),...walk(path.join(root,'public'))]
-  .filter(file=>sourceTextExtensions(file));
+  .filter(file=>sourceTextExtensions.test(file));
 sourceFiles.push(path.join(root,'index.html'),path.join(root,'worker.ts'),path.join(root,'prerender.ts'),path.join(root,'generate-sitemaps.ts'));
 const sourceText=sourceFiles.map(file=>({path:path.relative(root,file).split(path.sep).join('/'),text:fs.readFileSync(file,'utf8')}));
 
