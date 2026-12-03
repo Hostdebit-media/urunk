@@ -55,6 +55,9 @@ jobs:
           node --check .reconcile/worker.mjs
       - name: Reconcile candidate asset inventory
         run: node ops/release-readiness-v513.mjs
+      - name: Assert candidate-source and production-equivalence labels
+        run: |
+          node -e "const r=JSON.parse(require('fs').readFileSync('.reconcile/readiness.json','utf8')); if(!r.candidate_worker_entrypoint_present || r.production_worker_source_equivalence_verified !== false || r.status !== 'NO_GO') throw new Error('Readiness report must distinguish candidate source from production equivalence and retain NO_GO');"
       - name: Package Worker using Wrangler dry run
         run: ./node_modules/.bin/wrangler deploy --dry-run --config wrangler.acceptance.jsonc --outdir .reconcile/dry-run
       - name: Publish non-deploying acceptance evidence
