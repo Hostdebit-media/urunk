@@ -99,9 +99,13 @@ const migratedSourcePatches=[];
 const unmatchedSourcePatches=[];
 for(let index=0;index<patchPairs.length;index++){
   const pair=patchPairs[index];
-  const oldPresent=sourceAndBuildBlob.includes(normalizeHtml(pair.old));
-  const newPresent=sourceAndBuildBlob.includes(normalizeHtml(pair.newer));
-  if(oldPresent)staleSourcePatches.push({index,kind:pair.kind,field:pair.field,old:pair.old.slice(0,180)});
+  const oldNeedle=normalizeHtml(pair.old);
+  const newNeedle=normalizeHtml(pair.newer);
+  const oldSourceFiles=sourceText.filter(file=>normalizeHtml(file.text).includes(oldNeedle)).map(file=>file.path);
+  const oldBuildFiles=buildTextFiles.filter(file=>normalizeHtml(fs.readFileSync(file,'utf8')).includes(oldNeedle)).map(file=>path.relative(dist,file).split(path.sep).join('/'));
+  const oldPresent=oldSourceFiles.length>0||oldBuildFiles.length>0;
+  const newPresent=sourceAndBuildBlob.includes(newNeedle);
+  if(oldPresent)staleSourcePatches.push({index,kind:pair.kind,field:pair.field,old:pair.old.slice(0,180),sourceFiles:oldSourceFiles,buildFiles:oldBuildFiles});
   else if(newPresent)migratedSourcePatches.push(index);
   else unmatchedSourcePatches.push({index,kind:pair.kind,field:pair.field});
 }
