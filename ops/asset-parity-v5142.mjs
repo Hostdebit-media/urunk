@@ -11,6 +11,7 @@ const dist=path.join(root,'dist');
 const sourceMap=JSON.parse(fs.readFileSync(path.join(root,'ops/native-source-map-v5142.json'),'utf8'));
 const archive=fs.readFileSync(path.join(root,'ops/live-content-overlay-v48.js'),'utf8');
 const fontManifest=JSON.parse(fs.readFileSync(path.join(root,'ops/font-assets-v45.json'),'utf8'));
+const patchDispositions=JSON.parse(fs.readFileSync(path.join(root,'ops/native-patch-dispositions-v5142.json'),'utf8'));
 const patchDataMatch=archive.match(/const URUNK_PATCH_DATA = new Set\((\[[^\n]+\])\);/);
 const patchPairsMatch=archive.match(/const URUNK_PATCH_PAIRS = (\[[\s\S]*?\]);\n/);
 assert.ok(patchDataMatch,'legacy overlay asset list not found');
@@ -104,6 +105,10 @@ for(let index=0;index<patchPairs.length;index++){
   else if(newPresent)migratedSourcePatches.push(index);
   else unmatchedSourcePatches.push({index,kind:pair.kind,field:pair.field});
 }
+const dispositionMap=new Map(patchDispositions.dispositions.map(item=>[item.index,item]));
+const reviewedNativeEquivalentPatches=unmatchedSourcePatches.map(item=>({...item,disposition:dispositionMap.get(item.index)})).filter(item=>item.disposition);
+const unreviewedSourcePatches=unmatchedSourcePatches.filter(item=>!dispositionMap.has(item.index));
+const missingDispositionSources=reviewedNativeEquivalentPatches.flatMap(item=>item.disposition.sourceModules.filter(file=>!fs.existsSync(path.join(root,file))).map(file=>({index:item.index,path:file})));
 const retiredImportReferences=sourceMap.retiredModules.flatMap(item=>{
   const matcher=new RegExp("import[^;]*\\b"+item.identifier+"\\b[^;]*from\\s*[\"'][^\"']+[\"']","m");
   return sourceText.filter(file=>matcher.test(file.text)).map(file=>({identifier:item.identifier,path:file.path}));
@@ -123,7 +128,7 @@ const oldAssetReferencesInBuild=legacyTargets.filter(target=>{
 
 const report={
   version:sourceMap.version,
-  status:missingSourceModules.length||missingLogicalChunks.length||missingLegacyAssets.length||missingHtmlAssets.length||missingRoutes.length||missingFonts.length||missingFontLicenses.length||!localFontCssExists||externalFontReferences||staleSourcePatches.length||retiredImportReferences.length||legacyOverlayRuntimeReferences||oldAssetReferencesInBuild.length?'NO_GO':'PASS',
+  status:missingSourceModules.length||missingLogicalChunks.length||missingLegacyAssets.length||missingHtmlAssets.length||missingRoutes.length||missingFonts.length||missingFontLicenses.length||!localFontCssExists||externalFontReferences||staleSourcePatches.length||unreviewedSourcePatches.length||missingDispositionSources.length||retiredImportReferences.length||legacyOverlayRuntimeReferences||oldAssetReferencesInBuild.length?'NO_GO':'PASS',
   legacy_asset_targets:legacyTargets.length,
   logical_asset_matches:legacyAssetResults.filter(item=>item.status==='logical-match').length,
   retired_legacy_modules:legacyAssetResults.filter(item=>item.status==='retired-in-native-source').length,
@@ -145,6 +150,9 @@ const report={
   migrated_source_patch_pairs:migratedSourcePatches.length,
   stale_source_patch_pairs:staleSourcePatches,
   unmatched_source_patch_pairs:unmatchedSourcePatches,
+  reviewed_native_equivalent_patch_pairs:reviewedNativeEquivalentPatches,
+  unreviewed_source_patch_pairs:unreviewedSourcePatches,
+  missing_disposition_sources:missingDispositionSources,
   retired_import_references:retiredImportReferences,
   legacy_overlay_runtime_references:legacyOverlayRuntimeReferences,
   exact_legacy_asset_hash_matches:exactLegacyAssetMatches,

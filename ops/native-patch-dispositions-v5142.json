@@ -1,0 +1,289 @@
+{
+  "version": "5.1.4.2",
+  "description": "Manual native equivalents for legacy overlay patch strings that do not occur literally in the current React/TypeScript source. The parity gate still checks that no old string remains in source or prerendered output.",
+  "dispositions": [
+    {
+      "index": 122,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Home.tsx"
+      ],
+      "rationale": "The native English homepage hero and service scope were rewritten in JSX; the legacy literal is not part of the current page structure."
+    },
+    {
+      "index": 123,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/HomeFR.tsx"
+      ],
+      "rationale": "The native French homepage hero and service scope were rewritten in JSX; the legacy literal is not part of the current page structure."
+    },
+    {
+      "index": 128,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/About.tsx"
+      ],
+      "rationale": "The English About page now uses a scoped, evidence-safe description of services, deliverables and measurement."
+    },
+    {
+      "index": 129,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/AboutFR.tsx"
+      ],
+      "rationale": "The French About page now uses a scoped, evidence-safe description of services, deliverables and measurement."
+    },
+    {
+      "index": 130,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Work/Index.tsx"
+      ],
+      "rationale": "The Work page labels examples as illustrative scenarios and removes unverified client outcome claims."
+    },
+    {
+      "index": 131,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Work/Index.tsx"
+      ],
+      "rationale": "The English Work page uses a native explanatory methodology and disclaims assumed targets as client results."
+    },
+    {
+      "index": 132,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Work/Index.tsx"
+      ],
+      "rationale": "The English Work page replaces absolute booking and ranking promises with conditional, measurable scope."
+    },
+    {
+      "index": 133,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Work/Index.tsx"
+      ],
+      "rationale": "The English Work page replaces unsupported speed and compliance guarantees with scoped checks."
+    },
+    {
+      "index": 134,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/industriesData.ts",
+        "src/pages/Industries/IndustryLandingPage.tsx"
+      ],
+      "rationale": "Industry copy is now structured in native sector data and the landing-page component; the archived editorial sentence is not used."
+    },
+    {
+      "index": 143,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Home.tsx"
+      ],
+      "rationale": "The English homepage hero copy was rewritten natively; the old live-overlay sentence is absent from source and prerendered output."
+    },
+    {
+      "index": 144,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/HomeFR.tsx"
+      ],
+      "rationale": "The French homepage hero copy was rewritten natively; the old live-overlay sentence is absent from source and prerendered output."
+    },
+    {
+      "index": 145,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/About.tsx"
+      ],
+      "rationale": "The English About page now states scope, access, deliverables and measurement limits in native JSX."
+    },
+    {
+      "index": 146,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/AboutFR.tsx"
+      ],
+      "rationale": "The French About page now states scope, access, deliverables and measurement limits in native JSX."
+    },
+    {
+      "index": 147,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/About.tsx"
+      ],
+      "rationale": "The English About page now qualifies integration and paid-media outcomes by provider support and available data."
+    },
+    {
+      "index": 148,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/AboutFR.tsx"
+      ],
+      "rationale": "The French About page now qualifies integration and paid-media outcomes by provider support and available data."
+    },
+    {
+      "index": 149,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Work/Index.tsx"
+      ],
+      "rationale": "The English Work page uses an illustrative-scenario disclaimer instead of the old outcome statement."
+    },
+    {
+      "index": 151,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/WorkFR.tsx"
+      ],
+      "rationale": "The French Work page now distinguishes illustrative scenarios from verified client outcomes."
+    },
+    {
+      "index": 152,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/industriesData.ts",
+        "src/pages/Industries/IndustryLandingPage.tsx"
+      ],
+      "rationale": "Industry descriptions are maintained in native sector data; the archived live-overlay sentence is absent."
+    },
+    {
+      "index": 158,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/locationsData.ts"
+      ],
+      "rationale": "Location pages use native location data and current travel-search copy; the old overlay sentence is absent."
+    },
+    {
+      "index": 163,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Pricing.tsx"
+      ],
+      "rationale": "The English pricing page uses a clearly labelled illustrative commission calculation, not a claimed client saving."
+    },
+    {
+      "index": 164,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/PricingFR.tsx"
+      ],
+      "rationale": "The French pricing page uses a clearly labelled illustrative commission calculation, not a claimed client saving."
+    },
+    {
+      "index": 165,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Pricing.tsx"
+      ],
+      "rationale": "The English pricing page states that direct-booking outcomes depend on property, booking system and demand."
+    },
+    {
+      "index": 166,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/PricingFR.tsx"
+      ],
+      "rationale": "The French pricing page states that direct-booking outcomes depend on property, booking system and demand."
+    },
+    {
+      "index": 169,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Services/WebsiteDesign.tsx",
+        "src/data/servicesData.ts"
+      ],
+      "rationale": "Website-design copy is maintained in native page and service data; exact legacy patch wording is not used."
+    },
+    {
+      "index": 170,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/Services/WebsiteDesignFR.tsx",
+        "src/data/servicesData.ts"
+      ],
+      "rationale": "French website-design copy is maintained in native page and service data; exact legacy patch wording is not used."
+    },
+    {
+      "index": 171,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Services/WebsiteDesign.tsx",
+        "src/pages/fr/Services/WebsiteDesignFR.tsx"
+      ],
+      "rationale": "Native website-design pages now qualify integrations and project scope rather than repeating the archived literal."
+    },
+    {
+      "index": 174,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Services/GoogleAds.tsx"
+      ],
+      "rationale": "The English Google Ads page now qualifies budget and conversion tracking by scope, consent and platform support."
+    },
+    {
+      "index": 177,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/fr/Services/GoogleAdsMarocFR.tsx"
+      ],
+      "rationale": "The French Google Ads page now qualifies Hotel Ads eligibility, auction placement and tracking availability."
+    },
+    {
+      "index": 199,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/blogPostsEN.ts",
+        "src/data/blogPostsFR.ts"
+      ],
+      "rationale": "Blog source content has been revised natively; the legacy Observed Field Example label is absent."
+    },
+    {
+      "index": 221,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/servicesData.ts",
+        "src/pages/Services/SeoAgencyMorocco.tsx"
+      ],
+      "rationale": "SEO landing pages use native service data with deliverable-led descriptions and no first-page guarantee."
+    },
+    {
+      "index": 222,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/servicesData.ts",
+        "src/pages/Services/SeoMorocco.tsx"
+      ],
+      "rationale": "English SEO landing pages use native service data with technical SEO and lead-measurement scope."
+    },
+    {
+      "index": 223,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/pages/Blog/Index.tsx",
+        "src/pages/fr/BlogFR.tsx"
+      ],
+      "rationale": "Blog metadata now describes practical guides and topics rather than promising free guest acquisition."
+    },
+    {
+      "index": 224,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/servicesData.ts",
+        "src/pages/fr/Services/AiSeoOptimizationFR.tsx"
+      ],
+      "rationale": "AI visibility metadata describes audits, mention/citation tracking and verifiable content without placement guarantees."
+    },
+    {
+      "index": 225,
+      "status": "native-equivalent",
+      "sourceModules": [
+        "src/data/servicesData.ts",
+        "src/pages/Services/AiSeoOptimization.tsx"
+      ],
+      "rationale": "English AI visibility metadata describes audits and tracking without promising AI citations or rankings."
+    }
+  ]
+}
