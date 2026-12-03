@@ -1,45 +1,58 @@
-// Candidate asset compatibility gate. No network, deploy, or credentials.
+// Non-deploying release gate. Native asset hashes intentionally differ from the archived Worker.
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'dist');
 const worker=path.join(root,'.reconcile/worker.mjs');
-const source=fs.readFileSync(worker,'utf8');
-const hash=b=>createHash('sha256').update(b).digest('hex');
-assert.equal(hash(source),'73a6fbca4178381d740b0dc49801b6d9c416a3aa8f38ac2da98b44af41b9bf83');
-const archive=fs.readFileSync(path.join(root,'ops/live-content-overlay-v48.js'),'utf8');
-const patchData=JSON.parse(archive.match(/const URUNK_PATCH_DATA = new Set\((\[[^\n]+\])\);/)[1]);
-const observed=['index-lhwrxhgz.js','vendor-react-dqb3m5gr.js','vendor-helmet-eaf4nmbj.js','vendor-router-c3h58oqm.js','vendor-icons-chdfz7s6.js','index-dzwlw4ue.css','chunk-home-fr-oteob7g2.js','chunk-home-nzlczk83.js','chunk-section-mh95shug.js','chunk-optimized-image-mhsy9ukf.js','chunk-contact-client-e8o91cun.js','chunk-section-heading-e6o78el6.js','chunk-eyebrow-fvhvh23i.js','chunk-footer-nav-mb5dpwez.js','chunk-cookie-consent-g5lzdo6r.js','chunk-pricing-fr-kncib1zo.js','chunk-pricing-gz9vjjpn.js'].map(x=>'/assets/'+x);
-const targets=[...new Set([...patchData,...observed,'/assets/chunk-post-c7uz01dz.js'])].sort();
-const exists=p=>fs.existsSync(path.join(dist,p.replace(/^\//,'')));
-function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[p]})}
-assert.ok(fs.existsSync(dist),'build website before acceptance');
+const parityPath=path.join(root,'.reconcile/asset-parity.json');
+assert.ok(fs.existsSync(dist),'Build dist/ before release readiness');
+assert.ok(fs.existsSync(worker),'Reconstruct the archived production Worker before release readiness');
+assert.ok(fs.existsSync(parityPath),'Run ops/asset-parity-v5142.mjs before release readiness');
+const workerSource=fs.readFileSync(worker,'utf8');
+const workerSha256=createHash('sha256').update(workerSource).digest('hex');
+assert.equal(workerSha256,'73a6fbca4178381d740b0dc49801b6d9c416a3aa8f38ac2da98b44af41b9bf83');
+const parity=JSON.parse(fs.readFileSync(parityPath,'utf8'));
+const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
+  const file=path.join(dir,entry.name);
+  return entry.isDirectory()?walk(file):[file];
+});
 const files=walk(dist);
-const html=files.filter(p=>p.endsWith('.html'));
-const refs=new Set();
-for(const file of html){
- const s=fs.readFileSync(file,'utf8');
- for(const m of s.matchAll(/(?:src|href)\s*=\s*["'](\/assets\/[^"'?#\s]+)[^"']*["']/g))refs.add(m[1]);
-}
-const missing=[...refs].filter(p=>!exists(p)).sort();
-const absent=targets.filter(p=>!exists(p));
-const inventory=files.map(file=>({path:path.relative(dist,file).split(path.sep).join('/'),sha256:hash(fs.readFileSync(file)),bytes:fs.statSync(file).size})).sort((a,b)=>a.path.localeCompare(b.path));
+const htmlCount=files.filter(file=>file.endsWith('.html')).length;
+const blockers=[];
+if(parity.status!=='PASS')blockers.push('Native source, logical asset or content parity is incomplete');
+blockers.push('Authenticated Cloudflare Access acceptance is outstanding');
+blockers.push('End-to-end CRM lead, notification retry and delivery-history acceptance is outstanding');
+blockers.push('Owner-approved controlled notification acceptance is outstanding');
 const report={
- scope:'candidate filesystem; filename compatibility is necessary but not byte/content parity with production',
- worker_sha256:hash(source),file_count:files.length,html_count:html.length,
- html_asset_references:refs.size,missing_html_assets:missing,
- production_observed_assets:observed.length,missing_observed_assets:observed.filter(p=>!exists(p)),
- production_overlay_targets:targets.length,missing_overlay_targets:absent,
- original_ts_modules_present:['src/data/canonicalRoutes.ts','src/utils/attribution.ts'].filter(p=>fs.existsSync(path.join(root,p))),
- independent_typescript_recovery:false,full_production_asset_bytes_verified:false,live_owner_acceptance:false,real_email_acceptance:false,
- status:'NO_GO',
- blockers:['Independent original TypeScript recovery incomplete','Full production asset byte equivalence unverified','Live owner and real email acceptance outstanding',...(absent.length?['Legacy overlay asset filenames missing']:[]),...(missing.length?['Candidate HTML references missing assets']:[])]
+  scope:'candidate native frontend and Worker source; no production mutations or credentials used',
+  worker_sha256:workerSha256,
+  file_count:files.length,
+  html_count:htmlCount,
+  native_asset_parity:parity,
+  native_source_modules_present:parity.source_modules_present,
+  native_source_modules_required:parity.source_modules_required,
+  native_frontend_source_recovery:parity.missing_source_modules.length===0&&parity.stale_source_patch_pairs.length===0,
+  original_worker_source_present:fs.existsSync(path.join(root,'worker.ts')),
+  legacy_asset_byte_equivalence_required:false,
+  production_asset_byte_equivalence_verified:false,
+  authenticated_access_acceptance:false,
+  crm_end_to_end_acceptance:false,
+  owner_approved_notification_acceptance:false,
+  production_worker_deployed:false,
+  production_d1_migrated:false,
+  status:'NO_GO',
+  blockers
 };
 fs.mkdirSync(path.join(root,'.reconcile'),{recursive:true});
-fs.writeFileSync(path.join(root,'.reconcile/assets-inventory.json'),JSON.stringify(inventory,null,2)+'\n');
 fs.writeFileSync(path.join(root,'.reconcile/readiness.json'),JSON.stringify(report,null,2)+'\n');
+fs.writeFileSync(path.join(root,'.reconcile/assets-inventory.json'),JSON.stringify(files.map(file=>({
+  path:path.relative(dist,file).split(path.sep).join('/'),
+  sha256:createHash('sha256').update(fs.readFileSync(file)).digest('hex'),
+  bytes:fs.statSync(file).size
+})).sort((a,b)=>a.path.localeCompare(b.path)),null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
-if(process.argv.includes('--require-ready'))throw Error('NO_GO: release gate intentionally closed until independent source, assets and live workflow acceptance are complete');
+if(process.argv.includes('--require-ready'))throw new Error('NO_GO: live authenticated and owner-approved acceptance gates remain closed');

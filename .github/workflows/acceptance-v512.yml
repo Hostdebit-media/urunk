@@ -46,6 +46,8 @@ jobs:
         run: npm run lint
       - name: Build candidate website
         run: npm run build
+      - name: Verify native source and logical asset parity
+        run: node ops/asset-parity-v5142.mjs
       - name: Reconstruct complete production Worker offline
         run: |
           mkdir -p .reconcile
@@ -62,6 +64,7 @@ jobs:
           path: |
             .reconcile/readiness.json
             .reconcile/assets-inventory.json
+            .reconcile/asset-parity.json
           if-no-files-found: error
       - name: Test native attribution module
         run: npm test
@@ -73,3 +76,12 @@ jobs:
         run: |
           echo 'Candidate website only. No deployment, production credentials, or verified asset equivalence.'
           test -f dist/index.html
+      - name: Publish native asset snapshot for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: urunk-v5142-native-assets
+          path: |
+            dist/index.html
+            dist/assets/
+            .reconcile/asset-parity.json
+          if-no-files-found: error
