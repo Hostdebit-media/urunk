@@ -155,19 +155,19 @@ const staticPages: PageMetadata[] = [
     path: '/',
     lang: 'fr',
     title: 'Agence Web & SEO Maroc pour Hôtels et Riads | Urunk',
-    description: 'Agence web et SEO au Maroc pour hôtels, riads et PME : sites rapides, Google Ads et référencement local à Casablanca et Marrakech. Audit gratuit.'
+    description: 'Sites web, référencement naturel et campagnes publicitaires pour hôtels, riads et entreprises au Maroc. Nous adaptons votre parcours digital à vos objectifs : réservations directes pour les hébergements, demandes de devis pour les PME et visibilité locale pour les commerces.'
   },
   {
     path: '/a-propos',
     lang: 'fr',
     title: 'À Propos d\'Urunk : Agence Web & SEO Hôtelier Maroc | Urunk',
-    description: 'Découvrez l\'équipe d\'ingénieurs web et stratèges SEO d\'Urunk à Casablanca et Marrakech dédiée aux réservations directes des hôtels et riads.'
+    description: 'Découvrez la démarche Urunk : cadrage, conception web, référencement et mesure des acquisitions pour les hôtels, riads et entreprises au Maroc.'
   },
   {
     path: '/tarifs',
     lang: 'fr',
     title: 'Nos Tarifs : Forfaits Marketing Riad Clairs | Urunk',
-    description: 'Comparez nos forfaits fixes sans commission pour la création de site, le SEO et Google Ads. Optimisez votre budget d\'acquisition directe.'
+    description: 'Comparez les prestations de conception web, SEO et Google Ads. Chaque devis précise le périmètre, les livrables, les coûts tiers et les conditions de suivi.'
   },
   {
     path: '/services',
@@ -179,19 +179,19 @@ const staticPages: PageMetadata[] = [
     path: '/services/creation-site-web',
     lang: 'fr',
     title: 'Forfait Création Site Web Hôtel Maroc Dès 12 000 MAD | Urunk',
-    description: 'Quel forfait de création de site web hôtelier offre le meilleur rapport qualité-prix au Maroc ? Comparatif petits hôtels & riads dès 12 000 MAD sans commission.'
+    description: 'Création de sites web pour hôtels et riads au Maroc à partir de 12 000 MAD. Le devis précise les fonctionnalités, les intégrations, les contenus et les délais selon le périmètre.'
   },
   {
     path: '/realisations',
     lang: 'fr',
-    title: 'Réalisations & Études de Cas Hôtelières | Urunk',
-    description: 'Besoin de preuves concrètes ? Découvrez les résultats de riads et traiteurs de luxe qui ont multiplié leurs réservations directes avec nous.'
+    title: 'Réalisations & Scénarios Illustratifs | Urunk',
+    description: 'Découvrez des scénarios illustratifs d’acquisition pour les hôtels, riads et entreprises au Maroc. Chaque exemple présente les hypothèses, les actions proposées et les indicateurs de mesure.'
   },
   {
     path: '/blog',
     lang: 'fr',
     title: 'Blog Marketing Riad : Conseils & Stratégies SEO | Urunk',
-    description: 'Découvrez des guides complets et des conseils d\'experts sur le SEO hôtelier, l\'optimisation de site et les fiches Google Maps au Maroc.'
+    description: 'Guides pratiques pour hôtels et riads au Maroc : coûts de réservation directe, performance web, SEO local et mesure de l’acquisition.'
   },
   {
     path: '/faq',
@@ -203,7 +203,7 @@ const staticPages: PageMetadata[] = [
     path: '/contact',
     lang: 'fr',
     title: 'Contact Urunk : Audit SEO & Web Offert | Urunk',
-    description: 'Prêt à diviser vos commissions d\'OTAs ? Contactez-nous dès aujourd\'hui pour obtenir votre audit de performance, vitesse et SEO local gratuit.'
+    description: 'Contactez Urunk pour discuter de vos besoins en site web, SEO ou acquisition au Maroc. Le premier échange permet de préciser votre périmètre et les informations nécessaires.'
   },
   {
     path: '/politique-de-confidentialite',
@@ -227,7 +227,7 @@ const staticPages: PageMetadata[] = [
     path: '/merci',
     lang: 'fr',
     title: 'Merci pour Votre Demande d\'Audit Stratégique | Urunk',
-    description: 'Nous avons bien reçu votre demande d\'audit. Notre équipe d\'experts va analyser votre présence digitale et vous recontactera rapidement.'
+    description: 'Nous avons bien reçu votre demande. Nous examinerons les informations transmises et vous répondrons via les coordonnées indiquées.'
   },
   {
     path: '/agence-web-casablanca',
@@ -245,7 +245,7 @@ const staticPages: PageMetadata[] = [
     path: '/agence-seo-maroc',
     lang: 'fr',
     title: 'Agence SEO Maroc : Référencement Naturel & SEO Local | Urunk',
-    description: 'Propulsez votre site en première page de Google. Notre agence SEO au Maroc conçoit des stratégies de référencement naturel et d\'optimisation de fiches Maps.'
+    description: 'Audit SEO, référencement technique, contenus bilingues et suivi des demandes qualifiées pour les entreprises au Maroc. Découvrez les livrables et le processus Urunk.'
   },
   {
     path: '/agence-seo-casablanca',
@@ -256,8 +256,8 @@ const staticPages: PageMetadata[] = [
   {
     path: '/google-ads-maroc',
     lang: 'fr',
-    title: 'Agence Google Ads Maroc : Campagnes SEA & ROI | Urunk',
-    description: 'Agence Google Ads Maroc orientée ROI : gestion Search, Performance Max, Shopping et Hotel Ads dès 4 000 MAD/mois. Audit SEA gratuit sous 24h.'
+    title: 'Agence Google Ads Maroc : Campagnes SEA & Mesure | Urunk',
+    description: 'Gestion Google Ads au Maroc à partir de 4 000 MAD/mois, hors budget média. La mesure des conversions dépend des accès, des intégrations et du consentement.'
   },
   {
     path: '/services/gestion-publicites-meta',
@@ -275,7 +275,7 @@ const staticPages: PageMetadata[] = [
     path: '/services/bundle-site-ads',
     lang: 'fr',
     title: 'Pack Site Web + Google Ads Hôtels Maroc | Urunk',
-    description: 'Pack complet création de site web hôtelier (16 000 MAD) et gestion Google Ads (4 000 MAD/mois) livré en 4 à 6 semaines sans commission OTA.'
+    description: 'Pack site web et Google Ads pour hôtels au Maroc. Le devis confirme le périmètre, les frais tiers, le budget média, les intégrations et les étapes de livraison.'
   },
   {
     path: '/services/ai-seo-optimization',
@@ -317,7 +317,7 @@ const staticPages: PageMetadata[] = [
     path: '/secteurs/hotels-resorts',
     lang: 'fr',
     title: 'Marketing Digital Hôtels & Resorts Maroc | Urunk',
-    description: 'Affranchissez-vous des commissions d\'OTAs. Nous créons des sites internet haut de gamme et gérons vos campagnes d\'acquisition digitale.'
+    description: 'Diversifiez vos canaux d’acquisition avec un site web adapté, du référencement et des campagnes payantes. Les coûts de distribution dépendent des contrats et des canaux utilisés.'
   },
   {
     path: '/secteurs/riads-maisons-hotes',
@@ -385,7 +385,7 @@ const staticPages: PageMetadata[] = [
     path: '/en',
     lang: 'en',
     title: 'Morocco Web & SEO Agency for Hotels & Riads | Urunk EN',
-    description: 'Web design and SEO agency in Morocco for hotels, riads, and SMEs: fast booking websites, Google Ads, and local SEO in Casablanca and Marrakech. Free audit.'
+    description: 'Website design, technical SEO and paid acquisition support for hotels, riads and businesses in Morocco. Explore our services, deliverables and contact options.'
   },
   {
     path: '/en/about',
@@ -397,7 +397,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/pricing',
     lang: 'en',
     title: 'Hotel Marketing Packages & Clear Pricing | Urunk',
-    description: 'Compare clear, commission-free packages for web design, SEO, and Google Ads. Select the perfect investment model to grow direct sales.'
+    description: 'Compare website, SEO and Google Ads services with clear scopes and deliverables. Each proposal confirms fees, timelines, third-party costs and service terms.'
   },
   {
     path: '/en/services',
@@ -408,8 +408,8 @@ const staticPages: PageMetadata[] = [
   {
     path: '/en/work',
     lang: 'en',
-    title: 'Our Work: Boutique Hotel Case Studies & Success | Urunk',
-    description: 'Want proof of real marketing ROI? Explore case studies of Moroccan riads and food brands that scaled direct organic bookings with Urunk.'
+    title: 'Our Work: Illustrative Acquisition Frameworks | Urunk',
+    description: 'Explore illustrative acquisition strategies for Moroccan riads, tour operators and B2B businesses, with challenges, proposed actions, measurement criteria and limitations.'
   },
   {
     path: '/en/blog',
@@ -427,7 +427,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/contact',
     lang: 'en',
     title: 'Contact Our Search Experts: Get Your Free Audit | Urunk',
-    description: 'Ready to stop losing OTA commissions? Contact our team for a free website performance, speed, and local SEO diagnostic audit today.'
+    description: 'Contact Urunk to discuss website, SEO or paid acquisition needs in Morocco. The first conversation clarifies scope, access and relevant measurement data.'
   },
   {
     path: '/en/privacy-policy',
@@ -451,7 +451,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/thank-you',
     lang: 'en',
     title: 'Thank You for Requesting Your Strategy Audit | Urunk',
-    description: 'We have received your request for a free digital marketing audit. Our search team will analyze your website performance and contact you shortly.'
+    description: 'We have received your request. We will review the information provided and follow up using the contact details you submitted.'
   },
   {
     path: '/404',
@@ -463,7 +463,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/services/website-design',
     lang: 'en',
     title: 'Hotel Website Packages Morocco: From 12,000 MAD | Urunk',
-    description: 'Compare value-for-money hotel website creation packages in Morocco: flat-fee builds from 12,000 MAD with PMS booking engine sync, bilingual SEO & 0% commission.'
+    description: 'Compare hotel website packages in Morocco from 12,000 MAD. Scope, integrations, multilingual content and delivery timing are confirmed in your project proposal.'
   },
   {
     path: '/en/web-design-casablanca',
@@ -481,7 +481,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/services/google-ads',
     lang: 'en',
     title: 'Google Ads Management for Riads & Hotels | Urunk',
-    description: 'Stop losing budget on broad clicks. High-intent Google Search and Hotel Ads management in Morocco from 4,000 MAD/mo with 0% ad-spend markup.'
+    description: 'Google Ads management in Morocco from 4,000 MAD/month, excluding media spend. Conversion measurement depends on available access, consent and booking-platform integrations.'
   },
   {
     path: '/en/services/meta-ads',
@@ -499,7 +499,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/services/bundle-site-ads',
     lang: 'en',
     title: 'Hotel Website & Google Ads Bundle Morocco | Urunk',
-    description: 'Complete direct-booking website and Google Ads bundle in Morocco (16,000 MAD setup + 4,000 MAD/mo) delivered in 4–6 weeks with 0% OTA commission.'
+    description: 'Website and Google Ads services for Moroccan hotels with scope, fees, media spend, integrations and milestones confirmed in the proposal.'
   },
   {
     path: '/en/services/ai-seo-optimization',
@@ -589,7 +589,7 @@ const staticPages: PageMetadata[] = [
     path: '/en/locations/marrakech',
     lang: 'en',
     title: 'Riad & Hotel Digital Marketing Marrakech | Urunk',
-    description: 'Rank on top of TripAdvisor and Google Maps. Expert search engine optimization and high-speed web design customized for luxury riads in Marrakech.'
+    description: 'Improve your visibility across Google Maps and relevant travel searches with a website and local SEO plan adapted to your riad in Marrakech.'
   },
   {
     path: '/en/locations/rabat',
