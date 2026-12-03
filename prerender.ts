@@ -1085,7 +1085,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
             Agence Google Ads au Maroc : Campagnes SEA Rentables &amp; Acquisition à Fort ROI
           </h1>
           <p style="font-size: 1.15rem; color: #4a5568; line-height: 1.7; margin-bottom: 1.5rem;">
-            En tant qu'<strong>agence Google Ads au Maroc</strong> basée à Casablanca et Marrakech, Urunk structure, pilote et rentabilise vos campagnes publicitaires sur le Réseau de Recherche (Search), Performance Max, Google Shopping, YouTube et Google Hotel Ads. Que vous dirigiez une PME ou une entreprise B2B à Casablanca et Rabat, une enseigne e-commerce nationale ou un hôtel et riad à Marrakech et Agadir, nous transformons votre budget média en prospects qualifiés, appels entrants, ventes vérifiées et réservations directes sans commission.
+            En tant qu'<strong>agence Google Ads au Maroc</strong>, Urunk prépare et optimise des campagnes Search et, lorsque l’établissement est éligible, des campagnes Hotel Ads. Les objectifs, les conversions mesurées et les limites d’attribution sont définis selon les accès, le consentement et les données réellement disponibles.
           </p>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
             <a href="/contact" style="background: #D46E55; color: white; padding: 0.85rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: bold;">
@@ -1211,12 +1211,12 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
             </div>
 
             <div style="padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff;">
-              <h3 style="color: #0F2D25; font-size: 1.35rem; margin-top: 0; margin-bottom: 0.5rem;">04. Google Hotel Ads &amp; Réservation Directe Sans Commission OTA</h3>
+              <h3 style="color: #0F2D25; font-size: 1.35rem; margin-top: 0; margin-bottom: 0.5rem;">04. Google Hotel Ads &amp; Visibilité du Canal Direct</h3>
               <p style="color: #4a5568; margin-bottom: 0.75rem;">Les plateformes comme Booking.com et Expedia enchérissent sur le nom même de votre hôtel ou riad au Maroc pour prélever 15 à 25 % de commission. En connectant votre moteur PMS (Cloudbeds, Mews, SiteMinder, Amenitiz) à Google Hotel Ads et à des campagnes Search sur les marchés émetteurs (France, Royaume-Uni, Espagne, États-Unis, Suisse), nous affichons votre tarif officiel en tête de Google.</p>
               <ul style="padding-left: 1.25rem; margin: 0; color: #4a5568;">
                 <li>Protection de votre marque hôtelière et activation des liens officiels Google Hotel Center</li>
                 <li>Ciblage des voyageurs internationaux à fort panier moyen en phase de réservation</li>
-                <li>Suivi exact des nuitées et revenus directs générés sans commission intermédiaire</li>
+                <li>Suivi des conversions et réservations lorsque les données du moteur et le consentement le permettent ; les frais des plateformes et fournisseurs restent distincts</li>
               </ul>
             </div>
 
@@ -1392,14 +1392,14 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
         en: [
           'Bespoke mobile-first WordPress architecture engineered for under 1.5s load speeds',
           'Direct integration with hotel PMS engines (Cloudbeds, Mews, Amenitiz, BookingButton)',
-          'High-converting room gallery layouts and commission-free booking flow',
+          'High-converting room gallery layouts and a direct booking flow with clearly scoped provider costs',
           'Multilingual content structure (English, French, Arabic, Spanish)',
           'Complete SEO technical schema markup and Core Web Vitals optimization'
         ],
         fr: [
           'Architecture WordPress sur-mesure mobile-first optimisée pour un chargement sous 1.5s',
           'Intégration directe avec moteurs PMS hôteliers (Cloudbeds, Mews, Amenitiz, BookingButton)',
-          'Galeries de chambres à haute conversion et tunnel de réservation sans commission',
+          'Galeries de chambres et parcours de réservation directe, avec frais fournisseurs précisés au devis',
           'Structure de contenu multilingue (Français, Anglais, Arabe, Espagnol)',
           'Balisage de données structurées SEO et optimisation Core Web Vitals'
         ]
@@ -2574,7 +2574,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
         { name: 'Tarifs & Formules', url: '/tarifs', desc: 'Grille tarifaire fixe transparente dès 12 000 MAD sans commission OTA.' },
         { name: 'Réalisations & Études de Cas', url: '/realisations', desc: 'Exemples concrets de stratégies SEO, Google Ads et réservation directe.' },
         { name: 'Blog & Guides Hôteliers', url: '/blog', desc: 'Guides techniques sur la réservation directe, les PMS et le SEO local au Maroc.' },
-        { name: 'Foire Aux Questions (FAQ)', url: '/faq', desc: 'Réponses sur les délais, la propriété du code, les PMS et la garantie 90 jours.' },
+        { name: 'Foire Aux Questions (FAQ)', url: '/faq', desc: 'Réponses sur les délais, la propriété du code, les intégrations et les conditions contractuelles.' },
         { name: 'Contact & Audit Gratuit', url: '/contact', desc: 'Demandez votre diagnostic digital complet livré sous 24 à 48 heures.' },
         { name: 'Politique de Confidentialité', url: '/politique-de-confidentialite', desc: 'Protection des données personnelles conforme à la loi marocaine 09-08 et au RGPD.' },
         { name: 'Conditions Générales (CGU)', url: '/conditions-generales', desc: 'Conditions contractuelles, propriété intellectuelle à 100 % et modalités de service.' }
@@ -2585,7 +2585,7 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
         { name: 'Pricing & Packages', url: '/en/pricing', desc: 'Transparent fixed-fee pricing from 12,000 MAD with zero OTA commissions.' },
         { name: 'Work & Case Studies', url: '/en/work', desc: 'Applied strategy blueprints across boutique riads, tour operators, and B2B.' },
         { name: 'Blog & Hospitality Guides', url: '/en/blog', desc: 'Technical guides on direct booking funnels, PMS sync, and local SEO in Morocco.' },
-        { name: 'Frequently Asked Questions', url: '/en/faq', desc: 'Direct answers on timelines, full code ownership, PMS sync, and 90-day guarantee.' },
+        { name: 'Frequently Asked Questions', url: '/en/faq', desc: 'Direct answers on timelines, code ownership, integrations and contractual terms.' },
         { name: 'Contact & Free Audit', url: '/en/contact', desc: 'Request your complimentary 24–48 hour website and direct booking audit.' },
         { name: 'Privacy Policy', url: '/en/privacy-policy', desc: 'Data protection practices compliant with Moroccan Law 09-08 and GDPR.' },
         { name: 'Terms of Service', url: '/en/terms-of-service', desc: 'Transparent client terms, 100% asset ownership, and retainer conditions.' }
@@ -2966,8 +2966,8 @@ function generateFallbackBody(page: PageMetadata, allPages: PageMetadata[]): str
             <h2 style="color: #0F2D25; font-size: 1.55rem; margin-bottom: 0.75rem; font-family: Georgia, serif;">${isFR ? '4. Délais de Coopération, Résiliation sous 15 Jours & Garantie' : '4. Timelines, 15-Day Notice Flexibility & 90-Day Guarantee'}</h2>
             <p style="color: #4a5568; line-height: 1.75;">
               ${isFR
-                ? "Afin de respecter le délai standard de livraison de 4 à 6 semaines, le client s'engage à fournir les éléments nécessaires (photographies haute définition, grilles tarifaires, accès API PMS et retours de validation) dans des délais raisonnables. Nos contrats d'accompagnement mensuel fonctionnent sans engagement annuel verrouillé : chaque partie peut y mettre fin par simple notification écrite envoyée 15 jours avant le cycle mensuel suivant. Notre garantie de performance de 90 jours s'applique conformément aux indicateurs définis dans le cahier des charges signé."
-                : "To maintain our standard 4-to-6 week website delivery schedule, clients agree to supply required photography, room/service descriptions, PMS API keys, and milestone feedback promptly. Ongoing monthly SEO and ad management agreements carry no annual lock-in and may be cancelled at any time with 15 calendar days' written notice prior to the next billing date. Our 90-day performance guarantee applies in accordance with the target benchmarks defined in the signed SOW."}
+                ? "Les délais sont définis dans le devis et dépendent des contenus, accès techniques, intégrations et validations. Les conditions de maintenance, d’assistance et de résiliation sont précisées dans le contrat. Aucun résultat commercial n’est garanti."
+                : "Project timelines are set out in the proposal and depend on content, technical access, integrations and approvals. Maintenance, support and cancellation terms are defined in the agreement. Commercial outcomes are not guaranteed."}
             </p>
           </section>
 
