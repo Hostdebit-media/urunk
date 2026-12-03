@@ -5,6 +5,7 @@
  */
 
 import { handleContactRequest, type ContactEnv } from "./src/server/contactApi";
+import { handleCrmRequest, runCrmScheduledTasks } from "./src/server/crmApi";
 
 export interface WorkerAssetsBinding {
   fetch: (request: Request | string) => Promise<Response>;
@@ -13,6 +14,8 @@ export interface WorkerAssetsBinding {
 export interface Env extends ContactEnv {
   ASSETS?: WorkerAssetsBinding;
 }
+export interface WorkerExecutionContext { waitUntil(promise: Promise<unknown>): void; }
+export interface WorkerScheduledController { scheduledTime: number; cron: string; }
 
 const SECURITY_HEADERS: Record<string, string> = {
   "Content-Security-Policy":
@@ -220,7 +223,7 @@ export function resolveCanonicalRedirect(pathname: string): string | null {
 }
 
 export default {
-  async fetch(request: Request, env: Env = {} as Env): Promise<Response> {
+  async fetch(request: Request, env: Env = {} as Env, ctx?: WorkerExecutionContext): Promise<Response> {
     const startTime = Date.now();
     let url: URL;
 
@@ -251,13 +254,22 @@ export default {
 
     // Server-side lead capture API endpoint (/api/contact)
     if (pathname === "/api/contact" || pathname === "/api/contact/") {
-      const apiRes = await handleContactRequest(request, env, { clientIp: ip });
+      const apiRes = await handleContactRequest(request, env, {
+        clientIp: ip,
+        waitUntil: ctx ? (promise) => ctx.waitUntil(promise) : undefined
+      });
       const apiHeaders = new Headers(apiRes.headers);
       applySecurityHeaders(apiHeaders);
       return new Response(apiRes.body, {
         status: apiRes.status,
         headers: apiHeaders
       });
+    }
+
+    // Native authenticated CRM lifecycle routes are handled before static-method rejection.
+    if (pathname.startsWith("/private/growth/crm")) {
+      const crmRes = await handleCrmRequest(request, env);
+      if (crmRes) return crmRes;
     }
 
     // Handle non-GET/HEAD methods (e.g. bots probing POST/PUT/OPTIONS to static routes)
@@ -531,5 +543,14 @@ export default {
         }
       );
     }
+  },
+  async scheduled(_controller: WorkerScheduledController, env: Env, ctx: WorkerExecutionContext): Promise<void> {
+    const task = runCrmScheduledTasks(env).catch((error) => {
+      console.error(JSON.stringify({
+        level: "error", code: "CRM_SCHEDULED_TASK_FAILED",
+        errorType: error instanceof Error ? error.name : "unknown"
+      }));
+    });
+    ctx.waitUntil(task);
   }
 };
